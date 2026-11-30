@@ -35,6 +35,7 @@ Core platforms: Salesforce, HubSpot and Gainsight. We also work across Marketo, 
 - [Salesforce lead assignment rules: how they work and how to fix them](https://afaao.com/insights/salesforce-lead-assignment-rules/): How Salesforce lead assignment rules work, how rule entry order decides the owner, why leads skip assignment, and how to add round robin and fallbacks.
 - [HubSpot lead scoring: how to set it up so sales trusts it](https://afaao.com/insights/hubspot-lead-scoring/): How to set up HubSpot lead scoring with fit and engagement scores, pick thresholds, avoid the common mistakes and connect the score to MQLs and routing.
 - [Lead routing: a practical guide for HubSpot and Salesforce teams](https://afaao.com/insights/lead-routing-guide/): A practical lead routing guide: account matching, territories, round robin, fallbacks and speed to lead, with how it works in HubSpot and Salesforce.
+- [Gainsight alternatives for small CS teams: stay, switch or use your CRM](https://afaao.com/insights/gainsight-alternatives/): Thinking about leaving Gainsight? How a small CS team can decide between staying, a lighter CS platform, or HubSpot and Salesforce, plus how to switch safely.
 
 ## Company
 - [Home](https://afaao.com/): What we fix, how we work, free stack health check and cost calculator
