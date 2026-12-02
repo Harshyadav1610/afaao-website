@@ -1,0 +1,6 @@
+# Afaao deploy gate (Dec 2, 2026)
+# Each production deploy costs 15 Netlify credits (free plan has 300 a month).
+# Pushes only go live when the latest commit message contains [deploy].
+# Any other push is skipped, so day to day commits from skills cost nothing.
+[build]
+  ignore = "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"

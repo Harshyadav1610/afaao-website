@@ -9,7 +9,7 @@ Core platforms: Salesforce, HubSpot and Gainsight. We also work across Marketo, 
 - [HubSpot Consultant in Toronto and Across Canada](https://afaao.com/hubspot-consulting/): Toronto based HubSpot consultant for B2B teams across Canada and the US. Lifecycle stages, workflows, lead routing, integrations, cleanup and reporting.
 - [Gainsight Consultant and Admin Support for CS Teams](https://afaao.com/gainsight-consulting/): Gainsight consultant and part time admin for growing CS teams. Health scores, CTAs, playbooks, CRM sync and admin support, remote from Toronto.
 - [CRM Consultant for B2B Teams: Setup and Migration](https://afaao.com/crm-consulting/): CRM consultant for growing B2B teams. CRM implementation, cleanup, audits and migrations across HubSpot, Salesforce, Pipedrive, Zoho and Dynamics, from Toronto.
-- [Outsourced RevOps Consultant in Toronto](https://afaao.com/revops-consulting/): Outsourced RevOps consultant in Toronto for B2B teams across Canada and the US: funnel rules, lead routing, data, integrations and reporting, as a service.
+- [RevOps Agency and Managed RevOps Services, Toronto](https://afaao.com/revops-consulting/): Toronto RevOps agency for B2B teams in Canada and the US. Managed RevOps, or RevOps as a service: funnel rules, lead routing, data, integrations and reporting.
 
 ## Pricing
 - Free 30 minute audit call
@@ -40,6 +40,7 @@ Core platforms: Salesforce, HubSpot and Gainsight. We also work across Marketo, 
 
 ## Company
 - [Home](https://afaao.com/): What we fix, how we work, free stack health check and cost calculator
+- [Free HubSpot audit](https://afaao.com/hubspot-audit/): free 30 minute HubSpot audit call covering data, lifecycle stages, routing, workflows, integrations and reporting
 - [Free Salesforce health check](https://afaao.com/resources/salesforce-health-check/): printable checklist across data, routing, pipeline, automation, integrations, security and reporting
 - [Free HubSpot audit checklist](https://afaao.com/resources/hubspot-audit-checklist/): printable checklist across data, lifecycle, routing, pipelines, automation, integrations, reporting and governance
 - [About](https://afaao.com/about/): Who we are, how we work and who we are a fit for

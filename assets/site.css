@@ -659,3 +659,15 @@ td.flash{animation:flash .6s ease}
 .ck-promos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 22px}
 .ck-promos .ck-promo{margin:0;align-content:start}
 @media (max-width:760px){.ck-promos{grid-template-columns:1fr}}
+
+/* ---------- v14: checklist live score ---------- */
+.ck-score{position:sticky;bottom:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--brand,#1c3a28);color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 18px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ck-score strong{display:block;font-size:15px;margin-bottom:6px}
+.ck-score > div{flex:1}
+.ck-bar{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;max-width:320px}
+.ck-bar i{display:block;height:100%;width:0;background:#e3c27a;transition:width .25s}
+.ck-score .btn{background:#fff;color:var(--brand,#1c3a28);white-space:nowrap}
+.ck-sec-score{font-size:14px;font-weight:600;color:var(--muted);margin-left:8px}
+.ck-result{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand,#1c3a28);border-radius:14px;padding:18px 20px;margin:0 0 22px}
+.ck-result p{margin:6px 0 12px}
+@media (max-width:600px){.ck-score{flex-direction:column;align-items:stretch}.ck-score .btn{text-align:center}}
