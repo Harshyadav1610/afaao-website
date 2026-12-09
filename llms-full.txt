@@ -1,0 +1,1025 @@
+# Afaao: full text of the Insights guides
+
+> Afaao is a Toronto based revenue operations consultancy for B2B teams in Canada and the US: HubSpot, Salesforce and Gainsight setup, cleanup, integrations and reporting. Free 30 minute audit call, fix projects from $900, monthly support from $500.
+
+## Services
+- [Salesforce Consultant in Toronto and Across Canada](https://afaao.com/salesforce-consulting/): Toronto based Salesforce consultant for B2B teams in Canada and the US. Org cleanup, Flow automation, lead routing, Pardot and HubSpot sync, and admin help.
+- [HubSpot Consultant in Toronto and Across Canada](https://afaao.com/hubspot-consulting/): Toronto based HubSpot consultant for B2B teams across Canada and the US. Lifecycle stages, workflows, lead routing, integrations, cleanup and reporting.
+- [Gainsight Consultant and Admin Support for CS Teams](https://afaao.com/gainsight-consulting/): Gainsight consultant and part time admin for growing CS teams. Health scores, CTAs, playbooks, CRM sync and admin support, remote from Toronto.
+- [CRM Consultant for B2B Teams: Setup and Migration](https://afaao.com/crm-consulting/): CRM consultant for growing B2B teams. CRM implementation, cleanup, audits and migrations across HubSpot, Salesforce, Pipedrive, Zoho and Dynamics, from Toronto.
+- [RevOps Agency and Managed RevOps Services, Toronto](https://afaao.com/revops-consulting/): Toronto RevOps agency for B2B teams in Canada and the US. Managed RevOps, or RevOps as a service: funnel rules, lead routing, data, integrations and reporting.
+
+## Why your HubSpot leads go unassigned, and how to fix lead routing
+URL: https://afaao.com/insights/hubspot-leads-unassigned/
+Published: 2026-10-12, updated: 2026-11-24
+
+Short answer: HubSpot leads usually go unassigned for one of five reasons: the routing workflow never enrolled them, the rotation list includes inactive users, there is no fallback owner, another tool or workflow overwrites the owner, or duplicates split ownership. Check an unassigned contacts view and the owner property history to find which one applies.
+
+A lead fills out your demo form, lands in HubSpot, and then nothing happens. No owner, no task, no email from a rep. By the time someone notices, the lead has booked a call with a competitor. If that sounds familiar, the problem is almost never HubSpot itself. It is the way routing was set up.
+
+### First, check where leads are actually getting stuck
+Before changing anything, pull a quick list. Create a contact view filtered to Contact owner is unknown and Create date is in the last 30 days. Add the columns Original source, Lifecycle stage, Lead status and the form they submitted. In most portals a pattern shows up within a few minutes. Maybe it is every lead from one form, every lead from a certain country, or every lead created by an integration rather than a form.
+That pattern tells you which of the problems below you are dealing with.
+Routing problems usually share a root cause with a messy CRM, so it helps to have the basics in place first: agreed HubSpot lifecycle stages and company records that are tied together with lead to account matching. If you want a second pair of eyes, our HubSpot consultants fix routing as a fixed price project.
+### 1. The workflow never enrolled the lead
+The most common cause is simple. The routing workflow has enrollment triggers that are too narrow. It only fires on one form, or only when lifecycle stage equals MQL, or only when a property is known that your new form does not collect.
+- Open the workflow and read the triggers out loud. If a new form, a chat bot or an integration creates contacts, ask whether those contacts can ever match.
+- Check re enrollment. If a contact was enrolled months ago and comes back as a hot lead, they will not route again unless re enrollment is switched on for that trigger.
+- Look at the enrollment history for one of the stuck leads. HubSpot shows you exactly why a record did or did not enroll.
+### 2. Rotation is running, but to the wrong people
+The Rotate record to owner action, available with workflows on Professional and Enterprise plans, assigns records to a list of users in turn. It does not know who is on holiday, who has left the company, or who is already drowning in leads. If a deactivated user or someone on leave is still in the rotation, every few leads will quietly land with nobody who is working them.
+- Review the rotation list every time someone joins, leaves or changes role. Put it on a monthly checklist.
+- Use teams instead of individual names where you can, so the list updates when the team does.
+- For leave, take the rep out of the rotation for those dates rather than hoping they check their queue.
+### 3. There is no fallback
+Good routing has an answer for every lead, including the weird ones. Most broken setups have a happy path for the ideal lead and nothing for everything else: no country, a personal email address, a company that is not in your territory map.
+Add a final branch to the workflow that catches anything not routed by the earlier branches. Assign it to a named person or a queue owner, create a task, and send an internal notification. A lead with a fallback owner is always better than a lead with no owner.
+### 4. Something else is overwriting the owner
+Sometimes the lead does get an owner and then loses it. The usual suspects are a CRM sync, an enrichment tool, a CSV import with an empty owner column, or a second workflow that clears owner when lifecycle stage changes. Open the property history for Contact owner on a stuck record. It shows every change, when it happened and what caused it.
+### 5. Duplicates are splitting ownership
+If the same person exists twice, one record can be owned and the other not. Reps then work the owned record while new activity piles up on the orphan. Turn on duplicate management, merge the obvious ones, and make sure forms and integrations deduplicate on email address.
+### 6. Speed is the real goal, so measure it
+Routing is only half the job. What you care about is how fast a real person follows up. Add a simple report that shows time from create date to first outreach by owner, and a daily list of leads older than one business day with no activity. Those two views will catch most routing problems before a lead goes cold.
+### When native rotation is not enough
+Native rotation works well for small teams with simple rules. Once you need territories, account based ownership, weighting by capacity, or matching leads to existing accounts, teams usually add a dedicated routing tool such as LeanData or Chili Piper, or build custom logic with workflows and custom code actions. Pick the simplest option that covers your rules, and document the rules somewhere sales can read them. If your leads live in Salesforce instead, see Salesforce lead assignment rules. For the bigger picture across tools, read our lead routing guide.
+Want the wider view? The free HubSpot audit checklist covers routing alongside data quality, lifecycle stages and reporting.
+### A quick checklist
+1. Build an unassigned leads view and look for the pattern.
+2. Fix enrollment triggers and switch on re enrollment where it makes sense.
+3. Clean the rotation list and remove inactive users.
+4. Add a fallback branch so every lead gets an owner.
+5. Check owner property history for anything overwriting it.
+6. Turn on duplicate management.
+7. Report on speed to first touch, not just assignment.
+
+### Questions
+Q: Does HubSpot have round robin on every plan?
+A: Rotating records to owners in workflows needs a plan that includes workflows, which means Professional or Enterprise. Round robin meeting links are also available on certain paid Sales Hub and Service Hub plans. Check your plan details in HubSpot for the current list.
+
+Q: Should marketing or sales own lead routing?
+A: Whoever owns it, write the rules down and agree them with both teams. Routing usually lives with RevOps or Marketing Ops because it touches forms, scoring and the CRM.
+
+Q: Why are contacts routed to the wrong branch in my HubSpot workflow?
+A: Branches check property values at the moment the contact reaches them. If a form fills the property a few seconds later, or enrichment updates it after enrollment, the contact takes the wrong path. Add a short delay before the branch, check the order of your branches, and look at the enrollment history to see the values the workflow actually saw.
+
+Q: How do I audit lead routing in HubSpot?
+A: Build a list of contacts created in the last 30 days with no owner, then a report of the time from create date to owner assigned. Open the routing workflow history for a few of those contacts to see where they stopped. Most problems turn out to be a missing trigger, a rotation with the wrong users in it, or no fallback owner.
+
+## How to fix HubSpot and Salesforce integration and sync issues
+URL: https://afaao.com/insights/hubspot-salesforce-sync-errors/
+Published: 2026-10-12, updated: 2026-11-24
+
+Short answer: Most HubSpot and Salesforce sync issues come from mismatched picklist values, Salesforce validation rules, duplicate rules, missing permissions on the integration user, or broken field mappings. Open sync health in the HubSpot integration settings, group the errors by type, and fix the cause of the largest group first.
+
+Running HubSpot for marketing and Salesforce for sales is one of the most common setups in B2B. It is also one of the most common sources of messy data. Records that do not sync, fields that overwrite each other, and a sync error count that only ever goes up. The good news is that almost every sync error falls into a handful of groups, and each group has a clear fix.
+
+### Start with the sync health screen
+In HubSpot, open the Salesforce integration settings and go to sync health. Errors are grouped by type, with the affected records listed under each one. Export them, sort by error type, and fix the biggest group first. Fixing the cause of one group often clears hundreds of records at once.
+If you are still deciding whether you need both systems, start with HubSpot vs Salesforce for small B2B teams. If both are already in place and the errors keep coming back, our Salesforce consultants can work through the sync with you. Before you connect anything, a quick Salesforce health check shows what needs fixing on the Salesforce side.
+### 1. Picklist mismatches
+This is usually the largest group. A HubSpot dropdown value does not exist in the matching Salesforce picklist, or the Salesforce picklist is restricted. Country and state fields are the classic example, along with lead source, industry and lifecycle related fields.
+- Make the options match exactly on both sides, including spelling and capital letters.
+- If Salesforce uses state and country picklists, use the same standard values in HubSpot forms.
+- When you add a new value in one system, add it in the other on the same day. Put that rule in your change process.
+### 2. Validation rules and required fields
+Salesforce validation rules exist for good reasons, but they were usually written with a sales rep in mind, not an integration. If a rule needs a phone number or an industry before a lead can be saved, every HubSpot contact without that value will fail.
+Either make sure HubSpot always sends the value, or add a bypass for the integration user in the rule. A common pattern is a custom permission assigned to the integration user that the validation rule checks for.
+### 3. Duplicate rules
+HubSpot deduplicates on email. Salesforce deduplicates on whatever your duplicate rules say. When those disagree, the sync gets blocked. You might also have one HubSpot contact matching both a lead and a contact in Salesforce.
+- Decide on one matching logic and make both systems follow it.
+- Set duplicate rules to allow with an alert for the integration user, or adjust them so the sync is not blocked.
+- Merge existing duplicates in Salesforce first, then let HubSpot catch up.
+### 4. Permissions on the integration user
+The HubSpot integration connects as one Salesforce user. If that user cannot see a field, edit an object, or own records of a certain type, you get permission errors. This often appears after someone adds a new field and forgets field level security for the integration user. Give the integration user its own profile or permission set, and update it every time you add a mapped field.
+### 5. Field mapping problems
+Mappings break when field types do not match, when a field is deleted on one side, or when a text value is too long for the target field. Review the mappings at least once a quarter. Remove anything nobody uses, and for each mapped field decide which system wins when both have a value. HubSpot lets you choose a sync rule per field, such as Prefer Salesforce unless blank, Always use Salesforce, or Two way. Pick each one on purpose rather than leaving the default.
+### 6. Custom code and automation in Salesforce
+Flows and Apex triggers can fail when a record arrives from the integration in a state they did not expect. The error message in HubSpot will often point to a flow or a trigger by name. Fix the automation so it handles missing values, or exclude the integration user where the automation is not needed.
+### 7. API limits
+Every Salesforce org has a daily API call limit, shared between every connected tool. Big imports, enrichment tools and bulk updates in HubSpot can eat through it and delay the sync. Check the API usage setting in the integration, and schedule large data jobs outside business hours.
+Duplicate errors often start in HubSpot itself, so it is worth reading how HubSpot matches contacts to companies before you tighten Salesforce duplicate rules.
+### Keep it clean after the fix
+- Use an inclusion list so only the contacts sales needs go to Salesforce.
+- Review sync health weekly for a month after a cleanup, then monthly.
+- Keep a simple mapping document: field, direction, which system wins, and who owns it.
+- Make any new field or picklist value a change on both sides, never just one.
+
+### Questions
+Q: Should every HubSpot contact sync to Salesforce?
+A: Usually not. Most teams use an inclusion list so only sales ready contacts, customers and open opportunities sync. It keeps Salesforce clean and saves API calls.
+
+Q: Can sync errors fix themselves?
+A: Some clear on the next sync after you fix the cause, but the cause has to be fixed first. Retrying the same record without changing anything will fail again.
+
+Q: How do I fix Salesforce sync failures or missing data in HubSpot?
+A: Start in sync health and filter by the object that is missing data. Missing fields usually mean the property is not mapped or the integration user cannot see the field in Salesforce. Missing records usually mean they sit outside your inclusion list or are blocked by a validation or duplicate rule. Fix the rule or mapping, then resync the affected records.
+
+Q: How do I stop duplicates when HubSpot and Salesforce sync?
+A: Pick one system to create records and let the other only update them. Match new leads to existing contacts and accounts by email and company domain before they sync, use Salesforce duplicate rules the integration user respects, and merge the duplicates you already have before you resync.
+
+Q: Do the same fixes work for Marketo or Pardot sync errors?
+A: Mostly, yes. Marketo and Account Engagement (Pardot) syncs break for the same reasons: field mappings, permissions on the sync user, validation rules and picklist values. The screens are different, but the order of work is the same: group the errors, find the cause of the biggest group and fix that first.
+
+## How to build a Gainsight health score your CS team actually trusts
+URL: https://afaao.com/insights/gainsight-health-score-setup/
+Published: 2026-10-12, updated: 2026-11-24
+
+Short answer: A trusted Gainsight health score uses five to eight explainable measures across usage, support, relationship and CSM sentiment, with simple thresholds and weights. Clean the data feeding it, review it against real churn every quarter, and trigger CTAs when it drops.
+
+Most customer success teams have a health score. Far fewer have one their CSMs believe. The usual story: the score says green, the customer churns, and the team goes back to gut feel. A health score earns trust when it is simple, uses data people recognise, and gets checked against what actually happened.
+
+### Decide what the score is for
+Before touching the scorecard, agree on the question it answers. Is it how likely is this customer to renew, or where should a CSM spend time this week? Those lead to different measures. A renewal risk score leans on usage, support and stakeholder signals. A prioritisation score might weigh contract value and upcoming renewal dates too. Pick one primary purpose.
+If your team is not on Gainsight yet, the same thinking works in HubSpot, see how to build a customer health score in HubSpot. For hands on help, our Gainsight consultants build and tune scorecards for CS teams.
+### Choose a small set of measures
+Five to eight measures is a good starting point. More than that and nobody can explain why a customer is red. A balanced scorecard usually mixes a few groups:
+- Product usage: logins, active users against licences, use of the features that matter most.
+- Support: open ticket volume, escalations, time to resolve.
+- Relationship: whether you have an engaged sponsor and champion, and recent executive contact.
+- Customer voice: NPS or survey responses where you have them.
+- CSM sentiment: a manual measure the CSM updates, with a required comment.
+- Commercial: payment issues or downgrade requests.
+### Make every measure explainable
+For each measure, write one sentence a CSM could say to a customer. For example, usage is red because fewer than half of your licences logged in last month. If you cannot write that sentence, the rule is too clever. Use Gainsight rules to calculate measures from your data, and keep thresholds simple at first: green, yellow and red bands are enough.
+### Weight it, then leave it alone for a quarter
+Give more weight to the measures you believe predict churn best, usually usage and relationship. Do not overthink the first version. Launch it, let the team use it for a quarter, then adjust. Changing weights every week teaches people to ignore the score.
+### Fix the data before you blame the score
+A lot of distrust comes from bad inputs rather than bad logic. Usage data that is a week late, support tickets matched to the wrong company, or CRM accounts that do not match Gainsight companies will all make the score wrong. Check that the company ID mapping between your CRM, product data and support tool is clean, and that data loads run on the schedule you think they do.
+### Keep CSM sentiment, but make it accountable
+CSMs know things the data does not, like a new VP who wants to switch vendors. Keep a manual sentiment measure, but require a short comment whenever it changes, and show when it was last updated. A sentiment score that has not changed in six months is not a signal.
+### Check the score against what happened
+Every quarter, pull the customers who churned or downgraded and look at what their score was 90 days before. Then look at the reds that renewed happily. If churned customers were mostly green, a measure is missing or weighted wrong. Gainsight also offers tools to help analyse scorecard measures against outcomes. This simple review is what turns a score into something people trust.
+### Connect the score to action
+A score that does not trigger anything is just a colour. Use rules to create CTAs when a measure drops, attach a playbook for the most common risks, and review red accounts in your weekly team meeting. When CSMs see the score helping them act earlier, they start to trust it.
+### A quick checklist
+1. Agree on one purpose for the score.
+2. Pick five to eight explainable measures.
+3. Set simple thresholds and sensible weights.
+4. Clean the company ID mapping and data loads.
+5. Keep CSM sentiment with required comments.
+6. Review against churn and renewals every quarter.
+7. Trigger CTAs and playbooks from score drops.
+
+### Questions
+Q: How many measures should a Gainsight scorecard have?
+A: There is no fixed number, but five to eight is a practical start. It keeps the score easy to explain while covering usage, support, relationship and sentiment.
+
+Q: How often should we change scorecard weights?
+A: Review quarterly against real renewals and churn. Changing weights too often makes it hard for the team to learn what the score means.
+
+Q: What is the DEAR framework in Gainsight?
+A: DEAR stands for Deployment, Engagement, Adoption and ROI. Gainsight uses it to group health measures into four questions: is the customer activated, are the right people engaged, are they using the key features, and are they getting the value they bought the product for. It is a good starting structure for a scorecard.
+
+Q: How does Gainsight calculate a customer health score?
+A: A scorecard is a set of measures, such as product usage, support tickets, survey scores and CSM sentiment. Rules turn the data behind each measure into a score, each measure gets a weight, and Gainsight rolls them up into one overall score per customer. The score is only as good as the data feeding each measure.
+
+## Do you need a full time Gainsight admin? Your options for a growing CS team
+URL: https://afaao.com/insights/gainsight-admin-options/
+Published: 2026-10-21
+
+Short answer: Not always. Large CS teams with constant change requests benefit from a full time Gainsight admin. Smaller teams, roughly 2 to 30 CSMs, are often better served by shared ownership with protected time or a part time partner. Count the hours your requests need each month before deciding.
+
+You bought Gainsight to help your CS team see risk early and run a consistent playbook. Six months later the health score is out of date, CTAs pile up unanswered, and the person who set it up has moved on. The question most teams end up asking is whether they need a full time Gainsight admin. The honest answer is that it depends on how much change your setup needs every month.
+
+### What a Gainsight admin actually does
+It helps to separate the work into two buckets. The first is keeping things running: data loads and connectors, user access, fixing broken rules, small changes to scorecards, CTAs and reports. The second is building new things: new playbooks, journey programs, a new segment, a renewal process, or a cleaner health score. Most teams need a steady trickle of the first and occasional bursts of the second.
+Most of this work sits inside Gainsight consulting and admin support, and a lot of it starts with the health score, which we cover in building a Gainsight health score your team trusts.
+### Option 1: hire a full time admin
+This makes sense when you have a large CS team, several Gainsight modules in use, lots of integrations, and a backlog of requests that never shrinks. A dedicated admin learns your business deeply and is always available.
+- Best for larger CS organisations with constant change requests.
+- Watch out for: Gainsight admins are a specialised and in demand skill, hiring can take months, and one person is a single point of failure when they take leave or move on.
+### Option 2: give it to someone already on the team
+Many teams hand Gainsight to a CS Ops person, a Salesforce admin, or the most technical CSM. This works for keeping things running if that person has real time set aside and some training. It usually breaks down when the job is a side task. Building gets pushed back, small issues add up, and the CS team slowly stops trusting what they see.
+- Best for small teams with a simple setup and someone who genuinely enjoys the platform.
+- Watch out for: no protected time, no backup, and knowledge that lives in one person's head.
+### Option 3: a part time partner
+A consultant or small firm can cover both buckets without a full salary. You get a set number of hours each month for running the platform, plus help with bigger projects when you need them. A good partner also documents what they build, so you are not locked in.
+- Best for growing CS teams of roughly 2 to 30 CSMs that need Gainsight to work properly but do not have enough work for a full time hire.
+- Watch out for: response times and availability. Agree on how quickly requests get picked up and who your contact is.
+### A simple way to decide
+1. List every Gainsight request from the last three months, including the ones nobody got to.
+2. Estimate the hours each one would take. Be honest about the backlog.
+3. If that adds up to more than about three weeks of work a month, a full time admin is worth considering.
+4. If it is a few days a month with occasional projects, shared ownership with good documentation or a part time partner is usually a better fit.
+5. Whatever you choose, write down how the platform is set up: data sources, rules, scorecards and who owns what.
+### Signs your setup needs attention now
+- CSMs keep their own spreadsheets because they do not trust the health score.
+- CTAs are piling up and nobody closes them.
+- Data loads or the CRM connector fail and nobody notices for days.
+- New CSMs get access weeks after they start.
+- Leadership asks for renewal and risk reports that take hours to build by hand.
+If two or more of these sound familiar, start with a short audit before deciding on headcount. Fixing the foundation often reduces how much ongoing admin time you need in the first place.
+
+### Questions
+Q: How many hours a month does Gainsight admin work take?
+A: It varies with team size, modules and integrations. Small, stable setups may need a few hours a week, while large programs with many integrations can need one or more full time people. Tracking your requests for a few months gives the most reliable answer.
+
+Q: Can a Salesforce admin also manage Gainsight?
+A: Often yes for the basics, especially if Gainsight connects to Salesforce. Gainsight has its own concepts like rules, scorecards and journey orchestration, so plan time for training or outside help for bigger changes.
+
+## How to fix a messy HubSpot portal or a failed HubSpot implementation
+URL: https://afaao.com/insights/fix-messy-hubspot-portal/
+Published: 2026-11-10, updated: 2026-12-02
+
+Short answer: You rarely need to rebuild a messy HubSpot portal. Pause new changes, agree on your process, audit workflows and properties, then fix in order: data, lifecycle stages, ownership and routing, pipelines, and automation. Finish by rebuilding a few reports the team trusts.
+
+A lot of HubSpot portals get set up in a hurry. Someone imports a spreadsheet, a few workflows get built for a launch, an agency leaves, and two years later nobody is quite sure what anything does. Reports do not match, sales has gone back to spreadsheets, and the question becomes whether to rebuild from scratch. Most of the time you do not need to. You need a calm, ordered cleanup.
+
+### Signs the implementation has gone wrong
+- Sales and marketing give different numbers for the same thing, like MQLs or pipeline.
+- Lifecycle stages are wrong for a big share of contacts, or nobody agrees what they mean.
+- There are dozens of workflows and nobody knows which ones are still needed.
+- Properties have duplicates like Industry, Industry 2 and Company industry.
+- Reps keep their own spreadsheets because the CRM feels unreliable.
+- Leads sit without an owner or get assigned to people who left.
+If you want a structured way to run the audit in step 3, use our free HubSpot audit checklist. If you would rather hand it over, this is the core of our HubSpot consulting work, and the same approach applies to any CRM through our CRM consulting.
+### Why HubSpot implementations fail
+- Nobody agreed on lifecycle stages, MQL rules or deal stages before the build started.
+- Data was imported as is, so duplicates and free text values came along for the ride.
+- The setup was built around the tool's defaults instead of how the team actually sells.
+- Workflows were added one at a time to patch problems, with no owner and no naming rules.
+- Training stopped at launch, so people found ways to work around the CRM instead of in it.
+Almost every one of these can be fixed in place. Start with a proper HubSpot audit so you know which ones apply to you.
+### Step 1: stop making it worse
+Before fixing anything, pause new workflows, new properties and new imports unless they are urgent. Agree who can make changes for the next few weeks. Cleanups fail when people keep building on top of the mess while it is being fixed.
+### Step 2: write down how the business actually works
+HubSpot should reflect your process, not the other way round. Spend an hour with sales, marketing and CS and agree on a few basics: what counts as a lead, when it becomes an MQL and an SQL, who owns it at each step, and what your deal stages really are. Keep it to one page. Every later decision gets checked against it.
+The two definitions that matter most are your HubSpot lifecycle stages and what counts as an MQL versus an SQL. Get those agreed before anything else.
+### Step 3: audit before you delete
+Export lists of workflows, properties, forms, lists and pipelines. For each one, note whether it is used, what depends on it, and who owns it. HubSpot shows property usage and workflow enrollment history, which makes this much faster. Mark items as keep, fix or retire. Do not delete anything yet.
+### Step 4: fix the foundation first
+Work in this order, because each layer depends on the one before it.
+1. Data: merge duplicates, standardise key fields like country, industry and job title, and archive junk contacts that will never be marketed to.
+2. Lifecycle stages and lead status: set clear rules and fix existing records in bulk.
+3. Ownership and routing: make sure every new lead gets an owner, with a fallback.
+4. Pipelines: simplify deal stages to match how you really sell, with required fields only where they matter.
+5. Automation: rebuild or retire workflows based on the audit, and name them clearly.
+### Step 5: rebuild trust with a few reports
+Pick three to five reports leadership actually uses, such as new leads by source, MQL to SQL conversion, pipeline by stage and closed won by month. Make sure each one matches reality, then retire the rest. When people see the numbers are right, they start using the CRM again.
+### Step 6: keep it clean
+- Name things consistently, for example Team, purpose and date in every workflow name.
+- Keep a short change log and require a reason for new properties.
+- Review duplicates, unassigned leads and failing workflows monthly.
+- Train the team on the few things that matter most to them, not every feature.
+### When starting over does make sense
+A full rebuild is rare. It can be worth it when the data is mostly unusable, the portal was built for a completely different business model, or you are moving to a new HubSpot account anyway. Even then, the audit and the one page process document from steps 2 and 3 are what make the new setup succeed.
+
+### Questions
+Q: How long does a HubSpot cleanup take?
+A: It depends on the size of the portal and how much data needs fixing. Small to mid sized portals are often stabilised in a few weeks when the work follows a clear order: process, audit, data, then automation.
+
+Q: Should we hire an agency or fix HubSpot in house?
+A: If someone in house has protected time and HubSpot experience, many fixes can be done internally. Outside help is useful for the audit, the data cleanup and setting standards, especially when nobody owns the portal day to day.
+
+Q: Why do HubSpot implementations fail?
+A: Most fail because the basics were never agreed: lifecycle stages, lead definitions and ownership. Messy imported data and workflows added without an owner make it worse. All of these can usually be fixed without starting over.
+
+## How to build a customer health score in HubSpot
+URL: https://afaao.com/insights/hubspot-customer-health-score/
+Published: 2026-11-10
+
+Short answer: Build a customer health score in HubSpot on the company record. Pick a handful of signals such as product usage, support tickets, engagement, feedback and renewal date, give each one points, add them into a score out of 100, and create a task when an account drops into an at risk band.
+
+Not every CS team needs a dedicated platform like Gainsight on day one. If your customers, tickets and renewals already live in HubSpot, you can build a useful health score there. The trick is the same as anywhere else: a few signals people understand, data you trust, and a clear action when the score drops.
+
+### Two ways to build it in HubSpot
+Depending on your plan, HubSpot's Service Hub includes customer success tools with built in health scoring. If you have that, start there. If not, you can build your own score with properties, workflows and a score or calculated property on the company record. Check your current plan in HubSpot to see which tools you have.
+Either way, the score belongs on the company record, because renewals and risk are about the account, not one contact.
+This sits next to our Gainsight health score guide, which covers the same ideas on a dedicated CS platform. If you want help building it, see our HubSpot consultant page or our work in customer success operations.
+### Pick a handful of signals
+- Product usage: logins or active users, sent to HubSpot from your product or a data tool.
+- Support: open tickets, high priority tickets, and time to resolve from Service Hub.
+- Engagement: last meeting or email with the customer and whether a champion is still active.
+- Feedback: NPS or survey responses collected in HubSpot.
+- Commercial: days to renewal, overdue invoices or a downgrade request.
+- CSM sentiment: a simple green, yellow or red property the CSM updates.
+### Get the data in
+Support, email and survey data are already in HubSpot. Product usage usually is not. Common options are a direct integration from your product, a reverse ETL or data tool, or a scheduled import into custom company properties. Start with one or two usage numbers you can refresh daily or weekly. A simple signal that is up to date beats a complex one that is a month old.
+### Turn signals into a score
+Give each signal points, for example up to 30 for usage, 20 for support, 20 for engagement, 15 for feedback and 15 for sentiment. Add them into a total out of 100, then set bands such as 70 and above healthy, 40 to 69 at risk, and under 40 critical. Keep the rules written down where the team can see them.
+### Make it lead to action
+- Create a task for the owner when a company drops into at risk or critical.
+- Add the score and the reason to the company record sidebar so CSMs see it first.
+- Build a view of at risk accounts with renewals in the next 90 days.
+- Review red accounts in your weekly CS meeting.
+### Check it against reality
+Every quarter, look at customers who churned or downgraded and what their score was a few months before. If many were green, a signal is missing or weighted wrong. Adjust once a quarter, not every week, so the team learns to trust it.
+### When to move to a dedicated CS platform
+HubSpot works well for smaller teams and simpler motions. Teams often look at tools like Gainsight, ChurnZero, Totango or Vitally when they need deeper product usage data, many scorecards for different segments, complex playbooks, or journey programs at scale. If that is where you are heading, building a clean score in HubSpot first still pays off, because the same signals and rules carry over.
+
+### Questions
+Q: Does HubSpot have a built in customer health score?
+A: Some Service Hub plans include customer success tools with health scoring. On other plans you can build a score yourself with company properties and workflows. Check your plan in HubSpot for what is included.
+
+Q: What is the most important signal in a health score?
+A: For most software companies product usage and relationship strength predict renewals best, but test it against your own churn history every quarter.
+
+## Should you hire a RevOps person or outsource it?
+URL: https://afaao.com/insights/hire-revops-or-outsource/
+Published: 2026-11-12, updated: 2026-11-24
+
+Short answer: Hire in house when you have enough ongoing ops work for a full time role and need someone in every meeting. Outsource when the work is real but part time, covers several tools, or comes in bursts like a cleanup or migration. Many small B2B teams start outsourced and hire once the workload is steady.
+
+At some point every growing B2B team hits the same wall. The CRM is messy, reports take a day to build, leads fall through the cracks, and the people fixing it are a sales manager and a marketer doing it on the side. Someone says we need a RevOps person. The real question is whether that should be a hire, a freelancer or an outside team.
+
+### What the work actually is
+Revenue operations covers the systems and process behind marketing, sales and customer success: the CRM, marketing automation, lead routing, data quality, integrations and reporting. Some of it is steady upkeep. Some of it is project work that comes in bursts, like a migration, a cleanup or a new scoring model. Which mix you have matters more than your headcount.
+If outsourcing is where you land, this is what our revenue operations consulting covers. Either way, one of the first things a RevOps person fixes is the MQL and SQL definitions between marketing and sales. If you want the basics first, read what RevOps is.
+### Option 1: hire in house
+- Good at: deep knowledge of your business, always available, sits in the meetings where decisions get made.
+- Falls short when: there is not enough work to fill the role, one person is expected to be an expert in every tool, or they leave and the knowledge goes with them.
+- Best for: teams with steady daily ops work across sales, marketing and CS, usually once the go to market team is a few dozen people.
+### Option 2: a freelancer
+- Good at: a single well defined job in one tool, like building a set of workflows or fixing a sync.
+- Falls short when: the work spans several systems, needs someone to own it over time, or the freelancer is not available when something breaks.
+- Best for: one off tasks with a clear start and end.
+### Option 3: an outsourced RevOps partner
+- Good at: covering several tools and skills without several salaries, scaling hours up for a project and down afterwards, and bringing patterns from other teams.
+- Falls short when: you need someone embedded full time, or nobody internally has time to make decisions and answer questions.
+- Best for: small and mid sized B2B teams where the work is real but part time, or where a big cleanup has to happen before a hire would make sense.
+### Five questions that settle it
+1. How many hours of ops work do you really have each week? List the requests from the last two months and add them up.
+2. How many tools are involved? One person rarely knows the CRM, marketing automation, enrichment, routing and a CS platform equally well.
+3. Is the work steady or in bursts? Bursts favour outside help, steady favours a hire.
+4. Who will own decisions internally? Outside help still needs one person who can say yes or no.
+5. What happens if this person is away for a month? If the answer is everything stops, you need documentation or a team, not a single point of failure.
+### A common path for small teams
+Many teams start with outside help to clean up the foundation and set standards, keep a small monthly block of hours for upkeep, and hire in house once the workload is steady enough to fill a role. By then the systems are documented, so the new hire starts with a clean setup instead of inheriting a mess.
+### Whichever you choose
+- Write down how your funnel works on one page before anyone builds anything.
+- Insist on documentation for every workflow, field and integration.
+- Agree on three to five reports that define success, and review them monthly.
+
+### Questions
+Q: When should a startup hire its first RevOps person?
+A: When there is enough steady ops work to fill most of a week and the cost of slow or wrong data is hurting sales. Before that, part time or outsourced help is usually enough.
+
+Q: Can outsourced RevOps work alongside an in house admin?
+A: Yes. A common setup is an in house admin handling daily requests while an outside team takes projects such as migrations, integrations or reporting rebuilds.
+
+Q: Should we do RevOps ourselves or hire a firm?
+A: Doing it yourself works while the stack is small and one person has time to own it. Once routing, reporting and integrations break faster than anyone can fix them, a firm gets you senior help without a long hiring process. Many teams start with a partner and hire in house once the work is steady enough for a full role.
+
+Q: Can outsourced RevOps scale as we grow?
+A: Yes, that is one of its main strengths. A partner can add hours during a migration or launch and scale back when things are stable, and you are not tied to one person and their skill set. Check how they document their work, so it stays with you if you later bring RevOps in house.
+
+## Lead to account matching in HubSpot: how it works and how to fix it
+URL: https://afaao.com/insights/hubspot-lead-to-account-matching/
+Published: 2026-11-12
+
+Short answer: HubSpot matches contacts to companies by comparing the contact's email domain with the company domain name. Turn on automatic association in settings, add extra domains to companies that use more than one, and handle free email addresses and subsidiaries with workflows or a dedicated matching tool.
+
+A new lead comes in from a company you are already talking to. If HubSpot does not connect that person to the right company, the account owner never hears about it, a second rep starts working the same account, and your reporting counts one customer as two. Lead to account matching is what prevents that, and HubSpot's built in version has some limits worth knowing.
+
+### How HubSpot matches contacts to companies
+HubSpot has a setting that automatically creates and associates companies with contacts. When it is on, HubSpot looks at the domain in a contact's email address and associates the contact with the company record that has the same company domain name. If no company exists, it can create one. You will find it in the company settings of your account.
+Matching is half of good routing. The other half is in why HubSpot leads go unassigned. Both are common projects for our HubSpot consulting team.
+### Where the built in matching falls short
+- Free email addresses such as Gmail or Outlook have no company domain, so those contacts stay unmatched.
+- Companies with several domains, regional sites or a recent rebrand may only match on one of them.
+- Parent companies and subsidiaries are treated as separate companies unless you set up parent and child relationships.
+- Duplicate companies with the same or similar domains split contacts between them.
+- Matching is on the exact domain, not on the company name, so a typo or a different domain means no match.
+### Fixes you can make without extra tools
+1. Turn on automatic company association if it is off, and check that company domain name is filled in on your key accounts.
+2. Add additional domains to company records that use more than one.
+3. Merge duplicate companies, then turn on duplicate management so new ones get flagged.
+4. Set parent and child companies for groups, so reporting can roll up.
+5. For free email addresses, ask for company name or website on forms, then use a workflow to flag them for review or match on that field.
+### Route by the account owner, not just the lead
+Matching only pays off if routing uses it. In your assignment workflow, check first whether the contact's associated company already has an owner. If it does, assign the new contact to that owner and notify them. Only send unmatched leads into your normal rotation. That one branch stops two reps from working the same account.
+### When you need more than the basics
+If you sell to large accounts with many domains and subsidiaries, or you need fuzzy matching on company names, teams usually add custom logic with coded workflow actions or a dedicated matching and routing tool. Enrichment tools can also fill in the company domain for contacts who signed up with a personal email. Start with the built in fixes first, because clean company data makes every other option work better.
+### A quick checklist
+1. Automatic company association is switched on.
+2. Key accounts have the right domain and any extra domains.
+3. Duplicate companies are merged.
+4. Parent and child companies are set for groups.
+5. Routing checks for an existing company owner first.
+6. A view of contacts with no associated company is reviewed weekly.
+
+### Questions
+Q: Does HubSpot have lead to account matching?
+A: HubSpot associates contacts with companies automatically based on email domain when the setting is turned on. It does not do fuzzy name matching out of the box, so complex account structures may need workflows, custom code or a dedicated tool.
+
+Q: Why are my HubSpot contacts not associated with a company?
+A: The usual causes are a free email address, a company record with a different or missing domain, or the automatic association setting being off.
+
+## Pipedrive to HubSpot migration: a practical checklist
+URL: https://afaao.com/insights/pipedrive-to-hubspot-migration/
+Published: 2026-11-12, updated: 2026-12-02
+
+Short answer: To migrate from Pipedrive to HubSpot, export and reconcile your Pipedrive data, decide which fields to keep, map them to HubSpot properties, and import in order: companies, contacts, deals, then activities. Save original create dates in a custom property, run a small test import first, and keep a master export as a backup.
+
+Moving from Pipedrive to HubSpot looks simple on paper. Export, import, done. In practice the teams that struggle are the ones that moved everything as it was, including years of duplicate fields and half filled records. A migration is the best chance you will get to clean house, so it is worth doing in the right order.
+
+### Before you export anything
+- Agree on lifecycle stages and deal stages in HubSpot first. Pipedrive is built around deals, while HubSpot also tracks where every contact is in the funnel.
+- List every Pipedrive field and mark it keep, merge or drop. Most teams find a large share of custom fields are unused or duplicated.
+- Decide who owns the migration and who signs off on the mapping.
+Not sure HubSpot is the right destination? Read HubSpot vs Salesforce for small B2B teams first, and plan your HubSpot lifecycle stages before the import. For help with the move itself, see our CRM migration and consulting page.
+### Step 1: export and reconcile
+Export organisations, people, deals, activities and notes from Pipedrive. Check the row counts against what Pipedrive shows, and keep an untouched copy as your master sheet. You will come back to it more often than you expect.
+### Step 2: clean the data in the sheets
+- Remove obvious duplicates and test records.
+- Standardise values for fields like country, industry and lead source, so they match the dropdown options you will create in HubSpot.
+- Make sure every person has an email address where possible, since HubSpot uses email to deduplicate contacts.
+- Make sure every organisation has a website domain, since HubSpot uses domain to deduplicate companies.
+### Step 3: build the properties in HubSpot
+Create the custom properties you decided to keep, with the right field types and dropdown options. Use HubSpot's default properties where one already exists instead of creating a copy. Build your pipelines and deal stages now too.
+### Step 4: keep your original dates
+HubSpot sets a record's create date when it is imported, so every migrated record will look like it was created on migration day. Create custom date properties such as Original create date and Original close date, and map the Pipedrive dates into them. If you want lifecycle stage dates to reflect history, plan how you will set those as well. Skipping this step is the most common regret after a migration.
+### Step 5: import in the right order
+1. Companies first.
+2. Contacts next, associated to their companies.
+3. Deals after that, associated to contacts and companies.
+4. Activities and notes last, where your import method supports them.
+5. Owners need to exist as HubSpot users before you import, so records can be assigned.
+Run a small test import of a few dozen records through every step before the full load. Check associations, owners, dates and dropdown values on the test records.
+### Step 6: check, then switch
+- Compare record counts by object and by owner against your master sheet.
+- Spot check a sample of deals with long histories.
+- Rebuild the few reports the team relies on and compare the numbers.
+- Set a cutover date, freeze changes in Pipedrive, and train the team on the new pipeline before day one.
+### What this looked like on a real migration
+This checklist comes from doing it. One of our team led a Pipedrive to HubSpot migration in house at a B2B company, with more than 200,000 records to move.
+Most of the time went into the steps before the import. The Pipedrive data was reconciled against the source, fields were rebuilt and standardised, redundant fields were removed, and lifecycle stages were added, since Pipedrive had no equivalent. Only then were the 200,000 plus records bulk imported into HubSpot.
+About a year later the company added Salesforce with the HubSpot sync. The Pipedrive master sheet kept from the first migration turned out to be the most valuable file in the project. It was used to rebuild original create dates and lifecycle date stamps, and more than 200,000 contacts were loaded into Salesforce with the right history before the sync was switched on.
+- Lesson 1: cleanup and field decisions took far longer than the import. Plan for that.
+- Lesson 2: keep the untouched master export. It was still needed a year later.
+- Lesson 3: load history into the second system first, then turn on the sync.
+### If Salesforce is coming later
+Some teams add Salesforce after moving to HubSpot. If that is on your roadmap, keep the master sheet and the original date properties. They let you load history into Salesforce with the right dates before you switch on the HubSpot and Salesforce sync, which avoids a flood of sync errors and duplicates.
+When the Salesforce step comes, our guide to fixing HubSpot and Salesforce sync issues covers the errors you are most likely to see.
+### Going the other way: HubSpot to Pipedrive
+Some smaller sales teams move from HubSpot to Pipedrive to simplify. The same rules apply in reverse. Export companies, contacts, deals, notes and activities from HubSpot, keep an untouched master copy, and decide which properties really need to come across, since Pipedrive has fewer objects and no lifecycle stages. Map HubSpot companies to Pipedrive organisations and contacts to people, rebuild the pipeline stages first, and keep original create and close dates in custom fields so reports still make sense.
+Be honest about what you will lose. Marketing emails, workflows, lists and lifecycle history do not carry over, so export anything you may need later before the HubSpot subscription ends.
+
+### Questions
+Q: Can HubSpot import data directly from Pipedrive?
+A: You can import Pipedrive exports as files, and there are migration tools and services that connect the two. Whichever route you choose, the cleanup, mapping and date decisions in this checklist still apply.
+
+Q: How long does a Pipedrive to HubSpot migration take?
+A: It depends on the number of records, custom fields and how much cleanup is needed. The planning and cleanup usually take longer than the import itself.
+
+Q: Can I migrate from HubSpot to Pipedrive?
+A: Yes. Export companies, contacts, deals, notes and activities from HubSpot, map companies to organisations and contacts to people, rebuild deal stages first and keep original dates in custom fields. Workflows, marketing emails and lifecycle history do not carry over.
+
+## HubSpot connector for Claude and ChatGPT: what it can read, what it can change, and why access gets blocked
+URL: https://afaao.com/insights/hubspot-claude-chatgpt-connector/
+Published: 2026-11-18
+
+Short answer: Both connectors read most of your HubSpot data and can create and update records, but never delete, and they only reach what your own HubSpot user can reach. Blocked access usually comes from one of five things: no Super Admin approval, write permissions left off, no reconnect after a change, your user permissions, or Sensitive Data settings.
+
+Connecting Claude or ChatGPT to HubSpot takes a few clicks. Then someone asks it to update a deal and the answer is no. The HubSpot Community has had a steady run of threads about this lately, from write access that stays blocked after a reconnect to people asking what the connector can see at all. Here is what HubSpot's own documentation says each connector can do, and a checklist for when it won't.
+
+### What the connector is
+HubSpot offers one connector for Claude and one for ChatGPT. Both let you ask questions about your HubSpot data in plain language from the chat window and, if you allow it, create and update records from there too. Both are available on all HubSpot products and plans. On the Claude side, HubSpot's article says you also need a paid Claude plan. Setup is the same idea in both apps: you open the connector settings in the AI app, sign in to HubSpot, pick the account, choose the permissions and click Connect app.
+An AI connector is only as good as the data under it. If records are messy, start with the free HubSpot audit checklist, or talk to our HubSpot consulting team.
+### What they can read and change
+HubSpot publishes a full table for each connector. The short version, as of November 2026:
+- Read, create and update: contacts, leads, companies, deals, tickets, custom objects, line items, products, pipelines, and calls, meetings, notes, tasks and emails.
+- Read, create and update on the marketing side: landing pages, website pages, blog posts, marketing emails and segments.
+- Read and create, but not update: marketing events and properties. You can add a new property, but not edit an existing one.
+- Read only: invoices, orders, carts, subscriptions, inbox and help desk conversations, users, teams and saved reports.
+- Delete: not supported for any object, in either connector.
+There are a few differences between the two. Quotes are read only in ChatGPT, while the Claude connector has quote creation and updates in beta. Campaigns can be updated through ChatGPT, but only read and created through Claude. Workflows and sequences are not on either list, so expect a written plan you build yourself rather than a finished workflow. For pages and blog posts, only published content comes back in full. Drafts return basic details only.
+### Limits worth knowing before you let it write
+- It creates or updates at most 10 records per request. Big cleanups still belong in imports or workflows.
+- Your validation rules may not protect you. HubSpot's Claude article says pipeline stage validation and conditional property rules apply, but association label validations do not. The ChatGPT article says custom validation rules, including pipeline stage and association label validations, are not applied. So a rule that stops a rep inside HubSpot may not stop the chat.
+- All use is subject to HubSpot's API usage limits.
+- Only one HubSpot account can be connected to a Claude or ChatGPT account at a time. If you work across several portals, you disconnect and reconnect to switch.
+- Every create and update shows in the HubSpot audit log, attributed to both the user and the connector.
+### Why access gets blocked
+Most blocked requests come down to five causes. Work through them in this order, since the first ones are the quickest to rule out.
+1. The connector was never approved for you. Super Admins and users with App Marketplace Access can connect without approval. Everyone else needs a Super Admin to approve the connector first. Until then, HubSpot tells the user they are not authorized and to ask their Super Admin for access.
+2. Write permissions were left off. When a Super Admin approves the connector, they choose which optional data permissions to turn on, and that choice applies to every user. If write access or engagements were not switched on, the connector can read but cannot change anything.
+3. Nobody reconnected after a change. When a Super Admin updates the connector's data permissions, each user has to disconnect and connect again to pick them up. HubSpot also notes that new permissions can take up to two hours to appear after reconnecting.
+4. Your own HubSpot permissions say no. The connector only reaches the data your user can reach, and custom restrictions carry over. If you cannot see or edit a record, a property or a pipeline by hand, the chat cannot either.
+5. Sensitive Data is turned on. In accounts with Sensitive Data settings on, the connectors cannot update engagements, and depending on how the account is set up they may not see them at all. Read access to sensitive properties is an Enterprise option a Super Admin has to set up, and Highly Sensitive Data properties stay restricted either way.
+Several Community posts this month describe the same pattern. The connector reports that read access works but write access needs a permission change or a reauthorization, and the user has already reconnected once. The answers in those threads point back to the causes above, most often the second and third.
+### A ten minute check for blocked write access
+1. Make the same edit by hand in HubSpot on one record. If HubSpot blocks you, fix your user permissions or the property's edit rules first. The connector will not get around them.
+2. Ask a Super Admin to open Settings, then Integrations, then Connected Apps, and check the Approved apps tab. Confirm the connector is approved, who is allowed to install it, and which optional data permissions are on.
+3. Disconnect HubSpot inside Claude or ChatGPT, connect again, and select the write permissions on the permissions page before you click Connect app.
+4. If a plain reconnect does not pick up the change, disconnect on both sides. Remove it in the AI app, then in HubSpot open Connected Apps, click the connector, and use the Actions menu to uninstall it. Then connect again from the AI app.
+5. In Claude or ChatGPT, set the HubSpot write tools to Needs approval. HubSpot recommends this over Always allow, so every change is shown to you first and only goes through when you type Yes.
+6. Run one small test, like updating one field on one test record, and confirm it.
+7. Open the HubSpot audit log and check that the change landed and who it is attributed to.
+8. If it still fails after all of that, contact HubSpot support with the record ID and the exact message you saw.
+### Before you switch it on for the whole team
+- Decide who should be able to install it. HubSpot lets a Super Admin limit installs to admins, to specific users and teams, or open it to everyone.
+- List the properties the connector should never change, and protect them with HubSpot field level permissions where your plan has them, since validation rules may not stop the chat.
+- Start with a week of read only questions. Pipeline summaries, deals with no next step and open tickets by owner are good first prompts, and they show quickly whether the answers match your reports.
+- Remember that agencies and consultants with Super Admin or App Marketplace access can connect too. Review who has connected in the audit log.
+- Keep the data clean. The connector answers from what is in HubSpot, so duplicates, missing owners and empty fields show up in its answers.
+### When it is not the connector
+If the permissions check out and the answers still look wrong, the problem is usually the data underneath: duplicate companies, contacts with no owner, lifecycle stages nobody maintains. That is the same cleanup you would do before any reporting project, and our guide to fixing a messy HubSpot portal walks through the order to do it in. Get that right first and the connector becomes a lot more useful, because it can only be as accurate as the records it reads.
+
+### Questions
+Q: Can the HubSpot connector for Claude or ChatGPT delete records?
+A: No. HubSpot's documentation says delete is not supported for any object in either connector. It can create and update supported records, up to 10 at a time.
+
+Q: Do I need a paid HubSpot plan to use the connector?
+A: No. HubSpot lists both connectors as available on all HubSpot products and plans. For Claude, HubSpot's article says you need a paid Claude plan.
+
+Q: Why can Claude read my deals but not update them?
+A: Usually because write permissions were not approved, or you have not reconnected since they were, or because your own HubSpot user cannot edit those deals. Check those in that order, then test one record by hand.
+
+## HubSpot vs Salesforce for small B2B teams: how to choose
+URL: https://afaao.com/insights/hubspot-vs-salesforce/
+Published: 2026-11-23
+
+Short answer: For most B2B teams under about 50 people, HubSpot is the easier choice: faster to set up, easier for marketing and sales to share, and simpler to run without a full time admin. Salesforce fits better when you need complex sales processes, heavy customisation or many teams and territories, and you have someone to own it.
+
+HubSpot vs Salesforce is one of the most argued questions in B2B. The honest answer is that both are good, and most teams that struggle with either one have a setup problem, not a software problem. What matters is which one fits the team you have today and the one you will have in two years.
+
+### The short version
+HubSpot is built to be usable out of the box by marketing and sales together. Salesforce is built to be shaped into almost anything, which is powerful but needs someone to do the shaping. If you have no admin and want marketing and sales in one place, HubSpot usually wins. If your sales process is complex and you have or will hire someone to own the CRM, Salesforce often wins. Our CRM consulting work starts with exactly this question.
+### Setup and day to day admin
+- HubSpot: most small teams can be up and running in weeks. Lifecycle stages, forms, email and pipelines are connected from the start.
+- Salesforce: more decisions up front about objects, fields, page layouts, permissions and automation. Great results, but rarely without an admin or a partner.
+- Ongoing effort: HubSpot can run with a few hours a month of admin time for a small team. Salesforce usually needs more, because every customisation needs looking after.
+### Marketing and sales together
+HubSpot keeps marketing automation and the CRM in one system, so contacts, emails, forms and deals share one record. Salesforce teams usually add a separate marketing tool such as Account Engagement (Pardot), Marketo or HubSpot itself, and then manage a sync. That works, but it is one more thing to keep healthy, which is why we wrote a full guide to fixing HubSpot and Salesforce sync issues.
+### Flexibility and complex sales
+Salesforce shines when you have several sales teams, territories, complex approvals, partner channels, custom objects everywhere or industry specific needs. HubSpot has closed much of the gap with custom objects and more advanced automation on higher tiers, but very complex processes still tend to feel more natural in Salesforce.
+### Reporting
+Both can produce the reports leadership needs. HubSpot reporting is quicker to build for marketing and funnel questions. Salesforce reporting is very flexible for sales operations, especially once the data model is clean. In both, bad definitions break reports faster than any tool limit, so agree on your HubSpot lifecycle stages or Salesforce stages and what counts as an MQL versus an SQL first.
+### Cost, honestly
+List prices change often and both vendors discount, so compare a real quote for your seats and features. Remember the hidden cost: the people time to run it. A cheaper licence that needs a full time admin can cost more than a pricier one your team can run itself.
+### When it makes sense to run both
+Many growing companies use HubSpot for marketing and Salesforce for sales. It is a solid setup when each team strongly prefers its tool and someone owns the sync. If nobody owns it, it becomes a constant source of duplicates and overwritten fields. If you already run both, our Salesforce consultants and HubSpot consulting teams work on that sync every week.
+### A quick way to decide
+1. Do you have, or plan to hire, someone whose job is the CRM? If not, lean HubSpot.
+2. Is your sales process simple enough to draw on one page? If yes, lean HubSpot. If it needs several pages, lean Salesforce.
+3. Does marketing need deep automation tied to the same records sales uses? Lean HubSpot.
+4. Do you need territories, complex approvals or heavy custom objects now? Lean Salesforce.
+5. Are you switching from something else? Read our Pipedrive to HubSpot migration checklist before you commit to a date.
+
+### Questions
+Q: Is HubSpot or Salesforce better for small businesses?
+A: For most small B2B teams without a dedicated admin, HubSpot is easier to set up and run. Salesforce suits teams with complex sales processes and someone to own the CRM.
+
+Q: Can you use HubSpot and Salesforce together?
+A: Yes. Many teams run HubSpot for marketing and Salesforce for sales with the native integration. It works well when someone owns the sync and field rules.
+
+## MQL vs SQL: what the difference is and how to set the rules
+URL: https://afaao.com/insights/mql-vs-sql/
+Published: 2026-11-23
+
+Short answer: An MQL (marketing qualified lead) is someone marketing believes is worth sales attention, based on fit and engagement. An SQL (sales qualified lead) is someone sales has reviewed and agreed is a real opportunity to pursue. The handoff works when both teams agree on written rules for each and how fast sales follows up.
+
+Few things cause more arguments between sales and marketing than the word MQL. Marketing says it sent plenty of leads. Sales says none of them were real. Usually both are right, because nobody wrote down what an MQL or an SQL actually means.
+
+### What an MQL is
+A marketing qualified lead is a person marketing believes is ready for a sales conversation. Good MQL rules combine two things: fit (are they the kind of company and person you sell to) and intent (have they done something that shows interest, like requesting a demo or visiting pricing several times).
+### What an SQL is
+A sales qualified lead is an MQL that sales has reviewed and accepted as a real opportunity. It usually means a conversation happened and basic qualification is confirmed, such as need, timing and the right person. Many teams add an SAL (sales accepted lead) step in between, meaning sales has looked at it and agreed to work it.
+### The difference in one line
+Marketing decides who becomes an MQL. Sales decides who becomes an SQL. The rules for both are agreed together.
+### Example rules for a small B2B team
+- MQL: job title in your buyer list, company in your target size and region, and one high intent action such as a demo request, or a lead score above an agreed threshold.
+- Not an MQL: students, competitors, personal emails with no company, or anyone outside your service area.
+- SQL: a sales rep has spoken to them, confirmed a real need, a rough timeline and that they can influence the decision.
+- Recycled: not ready now. Goes back to marketing nurture with a reason, instead of disappearing.
+### How to build it in your CRM
+1. Write the rules on one page and get sales and marketing leaders to sign off.
+2. Map them to fields: lifecycle stage and lead status in HubSpot, or lead status and conversion in Salesforce. Our guide to HubSpot lifecycle stages shows how the stages fit together.
+3. Automate the MQL step with a workflow based on fit and intent, so nobody decides by hand.
+4. Route every MQL to an owner within minutes, with a fallback. See why HubSpot leads go unassigned if that part is breaking.
+5. Require a reason when sales rejects or recycles a lead, so marketing can improve the rules.
+6. Report MQL to SQL conversion by source every month and adjust the rules once a quarter.
+### Signs your definitions are broken
+- Sales ignores MQLs and works their own list instead.
+- Marketing hits its MQL target while pipeline stays flat.
+- Nobody can say how long it takes sales to follow up an MQL.
+- The same lead shows as an MQL in one report and not in another.
+Fixing this is one of the first things a RevOps team does, and it sits at the heart of our revenue operations consulting. If you are deciding whether to hire for it, read should you hire a RevOps person or outsource it. New to the term? Start with what RevOps is. To decide who counts as an MQL in the first place, see how to set up HubSpot lead scoring.
+
+### Questions
+Q: What comes first, MQL or SQL?
+A: MQL comes first. Marketing qualifies the lead, then sales reviews it and turns it into an SQL if it is a real opportunity.
+
+Q: What is a good MQL to SQL conversion rate?
+A: It varies a lot by business, lead source and how strict your MQL rules are. Track your own rate by source and focus on improving it over time rather than chasing a benchmark.
+
+## HubSpot lifecycle stages: how to set them up properly
+URL: https://afaao.com/insights/hubspot-lifecycle-stages/
+Published: 2026-11-23
+
+Short answer: HubSpot lifecycle stages track where a contact or company is in your funnel: Subscriber, Lead, Marketing Qualified Lead, Sales Qualified Lead, Opportunity, Customer, Evangelist and Other. Set clear rules for each stage, automate the moves with workflows, keep the date stamps, and let stages move forward only.
+
+Lifecycle stages are the backbone of HubSpot reporting. When they are set up well, you can see how many leads became customers and where they stalled. When they are not, every funnel report is wrong and sales and marketing argue about the numbers.
+
+### The default stages
+HubSpot comes with these stages for contacts and companies. You can rename them or add your own, but most B2B teams do best keeping close to the defaults and writing clear rules for each.
+- Subscriber: signed up for your blog or newsletter only.
+- Lead: showed some interest, such as downloading a guide or filling out a form.
+- Marketing Qualified Lead: fits your target and showed enough intent for sales.
+- Sales Qualified Lead: sales has reviewed and accepted them as worth pursuing.
+- Opportunity: a deal is open.
+- Customer: a deal is closed won.
+- Evangelist: a happy customer who refers or reviews.
+- Other: anyone who does not fit, such as partners or vendors.
+The hardest line to draw is between MQL and SQL. We cover that in detail in MQL vs SQL.
+### Rules that keep stages trustworthy
+1. Write one sentence for each stage that sales and marketing both agree on.
+2. Move contacts forward with workflows, not by hand. For example, a closed won deal sets the contact and company to Customer.
+3. Let stages only move forward. HubSpot is built that way by default. If someone needs to go back, clear the property on purpose in a workflow and log why.
+4. Keep lifecycle stage and lead status separate. Lifecycle stage is where they are in the funnel. Lead status is what sales is doing with them right now.
+5. Sync the company and contact stages so an account and its people tell the same story.
+### Use the date stamps
+HubSpot records the date each record entered each stage. These dates power funnel and velocity reports, such as how long it takes an MQL to become an opportunity. Never bulk import over them by accident, and if you migrate from another CRM, keep the original dates in their own properties as we describe in our Pipedrive to HubSpot migration checklist.
+### Common mistakes
+- Every form fill becomes an MQL, so sales stops trusting the stage.
+- Old imports set everyone to Lead, including customers.
+- Nobody moves contacts to Customer, so marketing keeps nurturing paying clients.
+- Stages are changed by hand, so reports drift month by month.
+- Lead status values do not match how sales actually works a lead.
+### A quick setup checklist
+1. Agree on one line definitions for every stage.
+2. Build workflows for each forward move, starting with MQL and Customer.
+3. Fix existing records in bulk, starting with customers.
+4. Route every new MQL to an owner. If that breaks, see why HubSpot leads go unassigned.
+5. Build one funnel report and check it against reality every month.
+Lifecycle stages are one of the first things we fix in a HubSpot consulting project, and they are part of the free HubSpot audit checklist. Scoring is what usually moves a contact to MQL, see HubSpot lead scoring.
+
+### Questions
+Q: Can a HubSpot lifecycle stage move backwards?
+A: By default HubSpot only moves lifecycle stages forward. To move a record back you clear the property first, usually in a workflow, then set the new stage.
+
+Q: What is the difference between lifecycle stage and lead status?
+A: Lifecycle stage shows where someone is in the overall funnel. Lead status shows what sales is doing with them right now, such as new, attempting to contact or connected.
+
+## What is RevOps? Revenue operations explained for growing B2B teams
+URL: https://afaao.com/insights/what-is-revops/
+Published: 2026-11-24, updated: 2026-12-02
+
+Short answer: RevOps, or revenue operations, is the team and practice that runs the systems, data and processes behind marketing, sales and customer success as one connected engine. Instead of three separate ops teams with their own tools and numbers, RevOps owns the CRM, routing, data quality, integrations and reporting across the whole funnel.
+
+RevOps shows up in job titles, LinkedIn posts and vendor pitches, often meaning slightly different things. Underneath the buzzword is a simple idea: the people who buy, sell to and keep your customers should work from the same systems, the same data and the same definitions.
+
+### RevOps in one paragraph
+Revenue operations brings marketing operations, sales operations and customer success operations under one roof. It owns the tools and processes that move a customer from first touch to renewal: the CRM, marketing automation, lead routing, enrichment, integrations and the reports leadership uses to run the business. The goal is one funnel with one set of numbers, whether you build the team in house or work with an outsourced RevOps consultant.
+Looking for a team to run this for you rather than a definition? That is what a RevOps agency does, and it is how our managed RevOps services work: one outside team owning your systems, data, routing and reporting for a monthly fee or a fixed project.
+### What a RevOps team actually does
+- Systems: owns the CRM and the tools around it, such as HubSpot, Salesforce, Gainsight, enrichment and routing tools.
+- Process: defines lifecycle stages, MQL and SQL rules, handoffs and deal stages that every team follows.
+- Data: keeps records clean, deduplicated and enriched so reports can be trusted.
+- Routing: makes sure every lead and account has the right owner fast.
+- Reporting: builds pipeline, funnel, attribution and retention reports from one source of truth.
+- Enablement: documents how things work and trains teams on the few things that matter.
+### RevOps vs sales ops vs marketing ops
+Sales ops traditionally supports the sales team: territories, quotas, the CRM and forecasting. Marketing ops supports marketing: automation, lead scoring, campaigns and attribution. CS ops supports customer success: health scores, renewals and platforms like Gainsight. RevOps does not erase these skills. It connects them so that a decision in one team does not quietly break another, for example a new marketing form that leaves leads unassigned in sales.
+### Signs you need RevOps
+- Marketing, sales and finance report different numbers for the same thing.
+- Leads wait hours for an owner or fall through the cracks.
+- Every team bought its own tools and nobody owns how they connect.
+- The CRM is something people work around rather than in.
+- Leadership cannot answer simple questions like which channel brings the best customers.
+### When to build it, and how
+Most companies feel the need once they have a few people in sales and marketing and more than one or two tools. Early on, one person or an outside partner can cover it part time. As the team grows it usually becomes a full time role and then a small team. We compare the options in should you hire a RevOps person or outsource it.
+### RevOps agency, consultant or in house hire
+A RevOps agency, sometimes called RevOps as a service, gives you a small team with HubSpot, Salesforce and data skills for less than one senior hire. A solo consultant suits a single project. An in house hire makes sense once the work is full time and steady. Most teams under about 50 people start with outside help, then hire once the foundations are in place.
+### Where to start
+1. Write your funnel on one page: stages, definitions and who owns each step.
+2. Clean the data that every report depends on.
+3. Fix routing so every lead gets an owner, see why HubSpot leads go unassigned.
+4. Connect the tools that need to share data, and decide which system wins for each field.
+5. Build three to five reports leadership will actually use.
+This is exactly the work our revenue operations consulting covers for teams that need RevOps but are not ready for a full time hire.
+
+### Questions
+Q: What does RevOps stand for?
+A: RevOps stands for revenue operations: the function that aligns the systems, data and processes behind marketing, sales and customer success.
+
+Q: What is the difference between RevOps and sales ops?
+A: Sales ops focuses on the sales team. RevOps covers marketing, sales and customer success together, so the whole funnel runs on shared systems and definitions.
+
+Q: What is RevOps as a service?
+A: RevOps as a service, or managed RevOps, means an outside team runs your revenue operations for you: CRM admin, routing, data quality, integrations and reporting, usually for a monthly fee instead of a full time hire.
+
+## Salesforce lead assignment rules: how they work and how to fix them
+URL: https://afaao.com/insights/salesforce-lead-assignment-rules/
+Published: 2026-11-24
+
+Short answer: Salesforce lead assignment rules decide who owns a new lead. You can have one active lead assignment rule, made of rule entries that Salesforce checks in order; the first entry whose criteria match assigns the lead to a user or a queue. Rules run on web to lead, imports and manual creation when the assignment checkbox is used, and on API inserts only when the integration asks for them.
+
+When a new lead lands in Salesforce with the wrong owner, or sits with the integration user, the cause is almost always the lead assignment rule. The feature is simple, but a few details about order, triggers and integrations trip up most teams.
+
+### How lead assignment rules work
+- You can create several lead assignment rules, but only one can be active at a time.
+- The active rule contains rule entries. Salesforce checks them in order, from the lowest number up.
+- The first entry whose criteria match wins. Later entries are not checked.
+- Each entry assigns the lead to a user or a queue, and can send an email notification using a template you choose.
+Because order matters, a broad entry near the top can quietly swallow leads that a more specific entry further down was meant to catch. Put the most specific entries first and the broadest last.
+### When the rule actually runs
+- Web to lead forms and lead imports, when you choose to use the active assignment rule.
+- Leads created or edited by hand, when the Assign using active assignment rule checkbox is selected.
+- Leads created through the API or an integration, only when the integration requests the assignment rule. If it does not, the lead stays with whoever created it, often an integration user.
+That last point explains most mysteries. If leads from a marketing tool or form connector all land on one integration user, check whether that tool is set to use assignment rules. For HubSpot users, the same logic sits in the integration settings, and our guide to fixing HubSpot and Salesforce sync issues covers the related errors.
+### Round robin and fair distribution
+Assignment rules do not rotate leads between reps on their own. A common native approach is to add an auto number field to leads, a formula field that uses MOD on that number to produce a value such as 1, 2 or 3, and one rule entry per value assigned to each rep. It works, but it does not know who is on holiday. Teams that need weighting, capacity or account matching usually add Flow logic or a routing tool.
+### Match leads to existing accounts first
+A new lead from a company you already sell to should go to the account owner, not into the general rotation. Salesforce lead assignment rules do not match leads to accounts out of the box, so teams use Flow, duplicate and matching rules, or a dedicated routing tool. The idea is the same as in HubSpot, see lead to account matching in HubSpot.
+### Always have a fallback
+Add a final rule entry with no criteria, or criteria that catch everything, that assigns to a queue a named person watches every day. A lead in a watched queue is always better than a lead sitting with an integration user.
+### A quick checklist
+1. Only the intended rule is active, and its entries are in the right order.
+2. Specific entries sit above broad ones, and a catch all entry is last.
+3. Every integration that creates leads is set to use the assignment rule.
+4. Inactive users and old queues are removed from entries.
+5. Existing account leads go to the account owner first.
+6. A daily view shows leads owned by integration users or sitting in queues too long.
+Lead routing is one of the most common fixes in our Salesforce consulting work. For a wider check of your org, use the free Salesforce health check.
+
+### Questions
+Q: Can Salesforce have more than one active lead assignment rule?
+A: No. You can create several lead assignment rules but only one can be active at a time. Use rule entries inside that rule to handle different cases.
+
+Q: Why are my Salesforce leads not being assigned?
+A: The most common causes are an integration or import that does not use the active assignment rule, a rule entry order that sends leads to the wrong place, or no catch all entry at the end.
+
+## HubSpot lead scoring: how to set it up so sales trusts it
+URL: https://afaao.com/insights/hubspot-lead-scoring/
+Published: 2026-11-24
+
+Short answer: HubSpot lead scoring gives each contact or company a number based on two things: fit, meaning how well they match your ideal customer, and engagement, meaning what they have done, like visiting pricing or opening emails. Build the score from data you trust, set a threshold that sales agrees means ready, and review it every quarter against deals that actually closed.
+
+Most HubSpot portals we look at have a lead score. Very few have one that sales actually uses. The difference is rarely the tool. It is whether the score was built from real closed deals and agreed with the people who are meant to act on it.
+
+### Fit and engagement, scored separately
+HubSpot's lead scoring tool lets you build fit scores and engagement scores, and combine them. Keep them separate in your head even if you combine them later. Fit answers whether this is the kind of company and person you sell to. Engagement answers whether they are paying attention right now. A perfect fit with no engagement is a nurture target. Heavy engagement from a student is not a sales lead.
+### Start from closed won deals, not guesses
+1. Pull the last 30 to 50 closed won deals and their contacts.
+2. Note what they had in common: industry, company size, country, job title, seniority.
+3. Look at what they did before becoming an opportunity: pricing page visits, demo requests, webinar attendance, replies.
+4. Do the same for closed lost and for leads that never converted, so you can see what does not predict a sale.
+This turns scoring from opinion into evidence and makes it far easier to get sales to agree.
+### Building the fit score
+- Give the most points to the two or three traits your best customers share, often industry and company size.
+- Subtract points for clear bad fits such as competitors, students or personal email domains.
+- Only score properties that are filled in reliably. If job title is empty on half your contacts, enrichment comes first.
+- Use company properties for company level fit so every contact at a good account benefits.
+### Building the engagement score
+- High intent actions such as demo requests, pricing page visits and replies to sales emails should carry the most weight.
+- Low intent actions such as email opens should carry little or none, since privacy features inflate opens.
+- Set limits so one person reading ten blog posts does not look like a buyer.
+- Use decay so activity from six months ago counts for less than activity this week.
+### Setting the threshold
+Pick a threshold, then check it against history: how many contacts would have crossed it last month, and how many of those became opportunities. If sales would be flooded, raise it. If good deals never cross it, lower it or adjust the points. When a contact crosses the line, a workflow can set the lifecycle stage to MQL, which ties into HubSpot lifecycle stages and the difference between an MQL and an SQL.
+### Common mistakes
+- Too many criteria. Ten well chosen rules beat fifty.
+- Scoring form fills the same no matter which form. A demo request and a newsletter signup are not equal.
+- No negative scoring, so bad fits drift up over time.
+- No owner and no review, so the score slowly stops meaning anything.
+- A score with nowhere to go. If crossing the threshold does not assign an owner, nothing happens. See why HubSpot leads go unassigned.
+### Review it every quarter
+Compare the scores of contacts on recently closed won deals with everyone else. If winners do not score clearly higher, the model needs work. A short quarterly review with sales keeps the score honest.
+Lead scoring is a regular part of our HubSpot consulting work. If you want a second pair of eyes on your portal first, start with the free HubSpot audit checklist.
+
+### Questions
+Q: What is the difference between fit and engagement scoring in HubSpot?
+A: Fit scoring measures how closely a contact or company matches your ideal customer. Engagement scoring measures what they have done recently, such as visiting your pricing page or requesting a demo.
+
+Q: What is a good lead score threshold?
+A: There is no universal number. Set a threshold, then test it against last month's contacts and see how many would have become opportunities. Adjust until sales gets a manageable number of leads that actually convert.
+
+## Lead routing: a practical guide for HubSpot and Salesforce teams
+URL: https://afaao.com/insights/lead-routing-guide/
+Published: 2026-11-24
+
+Short answer: Lead routing is the set of rules that decides which person owns a new lead and how fast they get it. Good routing matches leads to existing accounts first, then routes by territory, segment or round robin, always has a fallback owner, and alerts the rep right away. Speed matters: the longer a lead waits for an owner, the less likely it is to turn into a meeting.
+
+Lead routing sounds like a small admin task until leads start sitting with nobody, two reps call the same company, or a big customer's new contact lands with a junior rep. Routing is where marketing's work becomes sales pipeline, and it is one of the most common things we fix.
+
+### What good routing does
+- Every lead gets an owner, every time.
+- Leads from existing customers and open deals go to the person who already owns the account.
+- New leads are shared fairly, by territory, segment or rotation.
+- The owner is alerted within minutes, not hours.
+- Anything unexpected lands in a queue a real person checks every day.
+### The order of the rules
+1. Clean the lead first: normalise country, company name and domain so the rules can match.
+2. Match to an existing account by email domain or company. If there is an owner, route there.
+3. Route by segment or territory, for example by region, company size or industry.
+4. Within a team, use round robin, weighted by capacity if reps carry different loads.
+5. Fall back to a watched queue or a named person when nothing matches.
+Order matters because the first rule that matches usually wins. Put the most specific rules first and the catch all last.
+### Round robin done well
+Simple rotation is fair on paper but ignores holidays, ramping reps and people who are already overloaded. Better setups skip reps who are out of office, cap how many new leads someone receives a day, and weight the rotation so senior reps get larger accounts. If a lead comes back months later, consider sending it to the rep who worked it before.
+### Speed to lead
+Routing that is correct but slow still loses meetings. Alert the owner instantly by email, Slack or a task, set a clear expectation for first contact, and report on time to first touch each week. If leads wait for a nightly sync or a manual review, fix that before tuning anything else.
+### Routing in HubSpot
+HubSpot can rotate leads natively and set owners through workflows. Teams usually add company matching so contacts follow the account owner, and a check for contacts with no owner. Our guides on why HubSpot leads go unassigned and lead to account matching in HubSpot cover the details.
+### Routing in Salesforce
+Salesforce uses one active lead assignment rule with ordered entries, plus Flow or a routing tool for round robin and account matching. The most common gap is integrations that create leads without running the rule. See Salesforce lead assignment rules for how to set it up.
+### When HubSpot and Salesforce are both in play
+Decide which system owns routing and stick to it. If HubSpot sets an owner and Salesforce reassigns it on sync, reps lose trust fast. Our guide to HubSpot and Salesforce sync errors explains how owner fields behave across the integration.
+### Measure it
+- Leads with no owner, checked daily.
+- Time from lead created to owner assigned, and to first activity.
+- Leads per rep per week, to catch an unfair rotation.
+- Leads routed to the wrong team and sent back.
+Routing sits at the centre of our revenue operations consulting work, and it is usually the first thing we look at in a free audit.
+
+### Questions
+Q: What is lead routing?
+A: Lead routing is the process and set of rules that assigns each new lead to the right owner, such as a sales rep, team or queue, as quickly as possible.
+
+Q: What is the best lead routing method?
+A: Match leads to existing accounts first, then route by territory or segment, use a capacity aware round robin within each team, and always keep a fallback queue that someone checks daily.
+
+## Gainsight alternatives for small CS teams: stay, switch or use your CRM
+URL: https://afaao.com/insights/gainsight-alternatives/
+Published: 2026-11-25
+
+Short answer: Do not switch on news alone. Check your renewal date, list what your team really uses each week, and find out who owns the platform. If you mostly use health scores and tasks, HubSpot or a lighter tool like ChurnZero, Vitally or Planhat may fit. If you rely on journeys and complex rules, fixing ownership usually beats a migration.
+
+Gainsight is in the news again. In November 2026 its CEO published a letter saying the company is refounding around outcomes, and that its software is moving from seat based to value based pricing. Since then the same questions keep coming up on LinkedIn and Quora. Should we stay? What are the real alternatives? Could we just run customer success in our CRM? Here is how we would work through it with a small CS team, without the hype in either direction.
+
+### Start with what changed, and what did not
+Gainsight's letter sets a direction. It says pricing will move away from seats and that service levels for current customers are not changing. It does not publish new rates. So nothing forces a decision this week. What it does change is your next renewal conversation, and that date is the one to plan around.
+1. Find your renewal date and the notice period in your contract.
+2. Ask your Gainsight contact, in writing, how your price will be worked out at renewal.
+3. Put a reminder in your calendar 90 days before the notice deadline, so you have time to compare options properly.
+### Step 1: List what your team really uses
+Before you look at a single demo, write down what the team does in Gainsight every week. Be strict. A feature that was set up two years ago and never opened does not count.
+- Health scores and scorecards that CSMs actually look at.
+- CTAs, tasks and playbooks that get worked and closed.
+- Journey programs or automated emails to customers.
+- Success plans shared with customers.
+- Renewal and risk reports that leadership reads.
+- Data coming in from your CRM, product usage, support and billing.
+Many small teams find they use two or three of these well and the rest barely at all. That short list is the most useful fact you will have for the whole decision.
+### Step 2: Find out why it is not working
+When a team says Gainsight is too much, the real cause is often that nobody owns it after go live. Rules break, the score drifts, CTAs pile up and CSMs go back to spreadsheets. A new tool with the same ownership gap ends up in the same place a year later. If this sounds familiar, read who should own Gainsight after go live before you decide anything.
+Ask the team three plain questions. Do you trust the health score? Do you know who to ask when something breaks? Does the data from the CRM arrive on time? If the answers are no, the problem is ownership and data, not the platform.
+### Step 3: Know the realistic options
+For a small or mid market CS team there are four sensible paths. Each one fits a different kind of team.
+- Stay on Gainsight and fix it. This fits teams that rely on journeys, many scorecards for different segments, or data from several systems, where the real gap is ownership.
+- Use the HubSpot customer success workspace. If your company already runs on HubSpot, Service Hub Professional and Enterprise include a customer success workspace with health scores built from activity and record properties. Users need an assigned Service Seat, and running more than one health score needs Enterprise.
+- Build a simple score in Salesforce. Teams with a strong Salesforce admin sometimes keep it on the account: a few fields for usage, support and CSM sentiment, a formula or Flow that adds them up, and a report of at risk renewals. It costs little to run, but you build and maintain every piece yourself.
+- Move to a lighter CS platform. ChurnZero, Vitally and Planhat all offer health scores and connect to both Salesforce and HubSpot, and Vitally describes its HubSpot and Salesforce sync as two way. Totango connects to Salesforce and Microsoft Dynamics. Each has its own strengths, so judge them on your list, not on the feature tour.
+If you are leaning towards HubSpot, our guide to building a customer health score in HubSpot shows how the signals and bands work in practice.
+### Step 4: Score each option against your list
+1. Write down your must haves: the three to five things the team uses every week.
+2. Write down your data sources: CRM, product usage, support tickets and billing.
+3. For each option, mark every must have as built in, possible with setup, or missing.
+4. Ask every vendor for pricing in writing for your team size and number of customers, so you compare real numbers.
+5. Ask who will run it after go live and how many hours a month that takes. Put a name next to it.
+6. Run one real account through each demo, ideally one that churned last year, and see whether the tool would have flagged it in time.
+The option that wins is rarely the one with the most features. It is the one your team will keep clean with the hours you actually have.
+### Step 5: If you switch, plan the move before you sign
+- Write down your scorecard rules, CTA types and playbook steps before anything is turned off. Screenshots help.
+- Keep the health score logic, not the screens. Signals, weights and bands carry over to any tool.
+- Run the old and new tools side by side for at least a month and compare which accounts each one flags as at risk.
+- Move the history you will actually report on, such as past scores and churn reasons. Archive the rest.
+- Line up the end of the old contract with go live on the new one, so you are not paying for both for long.
+- Tell CSMs early what changes for them day to day, and give them one place to ask questions.
+### When staying is the right call
+If your team uses journeys, several scorecards by segment, and data from more than one system, a migration is a big project, and the new tool will need the same care as the old one. In that case the better move is usually to clean up the health score and give Gainsight a real owner with protected time. Our guide on building a Gainsight health score your CS team trusts is a good place to start.
+Whichever way you go, write down how your customer health is measured and who owns it. That document is worth more than any platform. If you want a second opinion, our Gainsight consultant and admin support work covers both paths: tuning the setup you have, or helping you move off it cleanly.
+
+### Questions
+Q: What are the best Gainsight alternatives for a small CS team?
+A: Common options are ChurnZero, Vitally, Planhat and Totango, or the customer success workspace in HubSpot Service Hub Professional and Enterprise if you already run on HubSpot. The best fit depends on what your team uses every week and which CRM you run.
+
+Q: Should we leave Gainsight because of the 2026 changes?
+A: Not on the news alone. Check your renewal date, what your team really uses and who runs the platform. If the real problem is ownership or data, a new tool will not fix it.
+
+## How to automate the sales to customer success handoff in HubSpot
+URL: https://afaao.com/insights/hubspot-sales-to-customer-success-handoff/
+Published: 2026-12-02
+
+Short answer: Give Customer Success its own owner property, run onboarding in its own pipeline, and let one closed won workflow do the handoff: set the Success owner, create the onboarding record and add dated kickoff tasks for the CSM. Turn on the lifecycle stage setting for won deals, then give Sales and CS their own saved views.
+
+A deal closes, the rep celebrates, and then the customer waits. Nobody is sure who owns the account now, the welcome email goes to the wrong person, and the kickoff call gets booked a week late. This question comes up again and again on the HubSpot Community, and the fix is not a new tool. It is a few properties, one onboarding pipeline and a workflow that runs the same way every time a deal is won.
+
+### What a good handoff looks like
+Before you build anything, agree with the Sales and CS leads on what should happen in the first few days after a deal is won.
+- A named CSM owns the account the moment the deal closes.
+- The CSM can see what was sold, why the customer bought and who the main contact is, without chasing the rep.
+- The customer gets a welcome email and a kickoff call within an agreed number of days.
+- The rep stays the deal owner, so win reports and commission stay clean.
+- Sales and CS each see only the work they own.
+### Step 1: Add a Success owner property
+The most common mistake is changing the deal owner or company owner to the CSM when the deal closes. It looks tidy, but it breaks sales reporting. Keep the sales owner and add a separate owner for Customer Success.
+HubSpot lets you create custom properties with the HubSpot user field type, and people picked in one are treated like record owners for editing. Create a property called Success owner on companies, and on deals if you want it there too, and put it near the top of the company record so anyone can see who sold the account and who looks after it now.
+### Step 2: Make Sales hand over the details
+A CSM cannot run a good kickoff from a deal name and an amount. In the pipeline settings you can make properties required when a record moves to a specific stage, so set a few as required for Closed won.
+- The main onboarding contact, as a name and email address.
+- What was sold, including any custom terms or promises.
+- Why they bought, in one or two sentences.
+- The target go live date, if there is one.
+Keep it short. Four or five required fields get filled in properly. Fifteen get filled in with whatever lets the rep save the deal. And use a property for the main contact rather than relying on an association label like Primary contact, since reps skip labels and teams often find them harder to use in automation.
+### Step 3: Choose where onboarding lives
+Onboarding needs its own stages. Adding extra stages after Closed won in the sales pipeline feels quick, but it muddles win rates and sales cycle reports. There are three cleaner options.
+- Projects. HubSpot has a projects object with its own pipelines and stages. The object is on all plans, while workflows and pipeline rules for it need a Professional or Enterprise subscription. For most small teams this is the simplest home for onboarding.
+- Tickets. If your CS team already works in the Service Hub help desk, a separate onboarding ticket pipeline keeps their work in one place. Creating tickets with workflows needs Service Hub Professional or Enterprise.
+- A second deal pipeline. This works with Sales Hub alone, but you get two deals for every new customer, so keep the onboarding pipeline out of every sales report.
+Keep the stages based on things that have actually happened: Handoff received, Kickoff booked, Kickoff done, Setup in progress, Live.
+### Step 4: Build the closed won workflow
+Create a deal based workflow that enrolls deals when the deal stage is Closed won in your sales pipeline, then add these actions in order.
+1. Assign the Success owner. If one CSM covers each segment or region, use branches and set the property directly. If several CSMs share new customers, the Rotate record to owner action can fill any custom HubSpot user property, not only the record owner. Rotating deals needs Sales Hub Professional or Enterprise, and only active users with a paid seat are included.
+2. Add a fallback. If no branch matches, set Success owner to the CS lead rather than leaving it empty.
+3. Copy it to the company. Use the Edit record action to copy Success owner from the deal to the associated company.
+4. Create the onboarding record. Use the Create record action to create the project, ticket or onboarding deal in its first stage with the handoff fields from the deal. Check that it ends up associated with the deal, the company and the main contact.
+The lifecycle stage does not need a workflow. In your contact settings, on the Lifecycle stage tab, turn on Set lifecycle stage when a deal is won and choose Customer, and associated contacts and companies update on their own. If your stages need work first, read our guide to HubSpot lifecycle stages.
+### Step 5: Let the onboarding record drive the kickoff
+A second workflow, built on the onboarding record, can look after the first week. Make sure the record owner is the CSM, copying Success owner across with Edit record if the create step did not, then add these actions.
+- An internal notification to the CSM with the company, what was sold, the main contact and a link to the record.
+- Kickoff tasks for the record owner, each due a set number of days after it is created. For example, send the welcome email on day one, book the kickoff call by day two and hold it within the first week.
+- A last task to move the record to Kickoff booked once the call is in the calendar, so the board shows the real status.
+Many teams prefer the CSM to send the first email personally from a template. That is fine. The task makes sure it happens.
+### Step 6: Give each team its own view
+- Sales: open deals on the sales board, plus a closed won view with Success owner as a column, so reps know who to introduce.
+- Customer Success: the onboarding board filtered to their own records, and a saved company view of every customer they own.
+- CS lead: the whole onboarding board, checked weekly for anything stuck in Handoff received.
+- Leadership: a dashboard with new customers per month and onboarding records by stage.
+### Test it before you switch it on
+Create a test company, contact and deal, move the deal to Closed won and check that the rep was asked for the handoff details, Success owner is set on the deal and company, both moved to Customer, the onboarding record has the right stage, owner and associations, and the CSM got the notification and tasks. Then clean up the test records, turn the workflows on and review the first few real handoffs with the CS lead.
+### Common mistakes
+- Duplicate onboarding records. If deals can be reopened and won again, check the re enrollment settings.
+- Handoff fields written as essays. Use dropdowns where you can, so you can report on what was sold.
+- Forgetting upsells and renewals. Decide whether a new deal on an existing customer goes back to Sales or stays with CS, and add that condition to the workflow.
+### Where this fits
+A clean handoff is the start of everything Customer Success does next. Once every account has a Success owner and a go live date, building a customer health score in HubSpot gets much easier.
+If you would rather have the handoff built and tested for you, it fits well as a fixed price project with our HubSpot consulting team, and it is part of the wider customer success operations work we do for CS teams on HubSpot, Salesforce and Gainsight.
+
+### Questions
+Q: How do you hand off a customer from Sales to Customer Success in HubSpot?
+A: Add a Success owner property, make the handoff details required at Closed won, and use a closed won deal workflow to set the Success owner, create an onboarding record in its own pipeline and create dated kickoff tasks for the CSM.
+
+Q: Should the deal owner change to the CSM after the deal is won?
+A: Usually not. Changing the deal owner breaks win reports and commission tracking. Keep the rep as deal owner and store the CSM in a separate HubSpot user property such as Success owner.
+
+Q: Should onboarding run in projects, tickets or a deal pipeline?
+A: Projects suit most small teams on a Professional plan, tickets suit CS teams already working in Service Hub, and a second deal pipeline works with Sales Hub alone as long as you keep it out of sales reports.
+
+## How to show event influence on deals in HubSpot
+URL: https://afaao.com/insights/hubspot-event-influence-on-deals/
+Published: 2026-12-09
+
+Short answer: Log every event in HubSpot's Marketing Events tool with real attendance. Then use a workflow to copy the latest event a buyer attended onto their deals, with association labels deciding which contacts count, and report on those deal properties in the custom report builder. On Marketing Hub Enterprise, also turn on marketing events in attribution reports.
+
+A team puts weeks into a webinar or a trade show booth. A few months later a big deal closes, and nobody can say whether the event played a part. The rep credits their own outreach, marketing credits the booth, and the CRM can't settle it. This question comes up regularly on the HubSpot Community. HubSpot has the pieces you need, but they don't connect by themselves. This guide joins them up with a few properties and two workflows.
+
+### What should count as event influence?
+Agree on the rule with sales before you build anything, or the report becomes one more argument. Write down four things.
+- Which events count, such as webinars, trade shows and customer dinners.
+- Which status counts. Use attended, since someone who registered may never have shown up.
+- Which contacts count. Decide which roles on a deal qualify, such as decision maker or champion.
+- The time window, for example 90 days before the deal was created, or any time while it was open.
+Put together, the rule could read like this. A deal is event influenced when a decision maker or champion on the deal attended an event in the 90 days before the deal was created or while it was open.
+### Step 1: Put every event in Marketing Events
+Marketing events are available on every HubSpot plan, and each event gets its own record with registered, canceled and attended counts. Attendance kept in a spreadsheet can't feed any of the steps below.
+- Webinars. The Zoom webinars, Microsoft Teams webinars, GoToWebinar and Eventbrite integrations sync events and attendance into marketing events for you.
+- In person events. Go to Marketing, then Events, and click Create marketing event. Once the event is over, import the attendee list as participants with their status.
+- Registration forms. For events you created by hand, a workflow can register contacts with the Add participant to marketing event action, for example after a form submission. It only works on events created by hand in HubSpot.
+You can't add a contact to an event from the contact record, so decide how attendance will get in before the event happens. Name events the same way every time, such as 2027 Q1 Webinar Lead Routing, so they group cleanly in reports.
+### Step 2: Label the buyers on each deal
+Association labels describe the role a contact plays on a deal. They come with Professional and Enterprise plans, a super admin creates them, and you can have up to 50 labels for each pair of objects. Create a short set for contacts on deals, such as Decision maker and Champion.
+Labels stop a junior colleague who joined one webinar from marking a large deal as event influenced. Reps add them on the deal record with Edit association labels, or you can set them in bulk with an import. Check them in your weekly pipeline review, since the steps below only look at labeled contacts.
+### Step 3: Stamp the latest event on the contact
+Create two contact properties: Last event attended, a single line text field, and Last event attended date, a date picker. Then build one active segment for each event that matters. In the segment filters, open the Events tab, choose Marketing events and use the Attended marketing event filter.
+Next, create a contact based workflow. Workflows need a Professional or Enterprise subscription.
+1. Use List membership changed as the trigger, and add each event segment so the workflow starts when a contact joins any of them.
+2. Add a branch for each segment, and in each branch use Edit record to set Last event attended to that event's name.
+3. Set Last event attended date with the option Use the date the action completes.
+That date is the day the workflow ran, so import attendees within a day or two of the event to keep it accurate.
+### Step 4: Copy the event onto the deal
+Create three deal properties: Influencing event as single line text, Event touch date as a date picker and Event influenced as a single checkbox. Then build one deal based workflow with two triggers: when the deal is created, and when the deal stage changes to Closed won. Turn on re enrollment so a deal goes through again when it is won. Before you start, check that your subscription includes deal based workflows.
+1. Start with a delay of a few hours. Reps often add contacts just after creating the deal, and the association has to exist before the copy step runs.
+2. Add Edit record actions that copy Last event attended into Influencing event and Last event attended date into Event touch date, from associated contacts with the Decision maker or Champion label. You pick the label in the Association to object dropdown.
+3. Add a branch that checks whether Event touch date is in the last 90 days, or whatever window you agreed. If it is, set Event influenced to true.
+At creation the check looks for a buyer who attended shortly before the deal opened. At Closed won it looks again, which catches buyers who attended while the deal was open, as long as your window covers your usual sales cycle. If several labeled contacts attended different events, HubSpot may copy the value from the most recently updated contact, so test with a sample deal first.
+### Step 5: Build the reports sales will read
+Custom reports need a Professional or Enterprise subscription. In the report builder, start with deals as the data source and build these.
+- Closed won amount by Influencing event, filtered to deals where Event influenced is true.
+- Deals created this quarter split by Event influenced, showing the count of deals and the closed won amount, so you can compare influenced deals with the rest.
+- Open deals broken down by association label, so you can spot deals where nobody has a buyer label yet.
+For the event side, the Marketing event participations data source shows who registered for and attended each event. Put it all on one dashboard so marketing and sales look at the same numbers.
+### What about attribution reports and campaigns?
+On Marketing Hub Enterprise, open the attribution settings under Tracking and Analytics and turn on Marketing event registered and Marketing event attended. Events then show up as interactions in deal create and revenue attribution reports, where models like first interaction, linear or W shaped share the credit. A deal needs at least one associated contact to appear in these reports, which is one more reason to keep contacts on deals.
+On Marketing Hub Professional or Enterprise you can also associate each event with its campaign, and attendees then count as influenced contacts in the campaign's results.
+Attribution spreads credit across every touch a buyer had, while the deal properties put a plain answer on the deal record that anyone in sales can filter by. You can run both side by side.
+### Common mistakes
+- Counting registrations as influence. Someone who registered and never came did not hear your message.
+- Deals with no contacts or no labels. Nothing gets copied, and the deal looks as if events had no part in it.
+- Badge scans left in a spreadsheet. Import them as participants after every event.
+### Where this fits
+Event influence is easier to trust when the rest of the funnel is clean. If contacts move through stages in odd ways, start with our guide to HubSpot lifecycle stages.
+If you would rather have the properties, workflows and reports built and tested for you, it fits well as a fixed price project with our HubSpot consultants in Toronto, and it ties into the wider RevOps consulting work we do on funnel rules and reporting.
+
+### Questions
+Q: Can you associate a marketing event with a deal in HubSpot?
+A: HubSpot's marketing events guide links events to contacts and campaigns rather than directly to deals. The practical route is through the contacts on the deal, either with attribution reports on Marketing Hub Enterprise or by copying a buyer's latest event onto deal properties with a workflow.
+
+Q: Do you need Marketing Hub Enterprise to show event influence on deals?
+A: No. Marketing events are on every plan, and the property and workflow method needs a Professional or Enterprise subscription for workflows and custom reports. Enterprise is only needed to include marketing events in deal create and revenue attribution reports.
+
+Q: Should registrations count as event influence?
+A: Count attendance for influence. Registrations are still worth tracking for follow up, and you can report on them separately with the Registered for marketing event filter.
+
