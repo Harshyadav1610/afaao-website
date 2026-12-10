@@ -9,11 +9,11 @@ Pricing: a free 30 minute audit call, fix projects from $900 (fixed price, 1 to 
 Contact: hello@afaao.com, or book a free 30 minute audit call at https://calendly.com/harsh1610yadav/afaao-intro-call-30-min. The full text of every guide is in https://afaao.com/llms-full.txt.
 
 ## Services
-- [Salesforce Consultant in Toronto and Across Canada](https://afaao.com/salesforce-consulting/): Toronto based Salesforce consultant for B2B teams in Canada and the US. Org cleanup, Flow automation, lead routing, Pardot and HubSpot sync, and admin help.
-- [HubSpot Consultant in Toronto and Across Canada](https://afaao.com/hubspot-consulting/): Toronto based HubSpot consultant for B2B teams across Canada and the US. Lifecycle stages, workflows, lead routing, integrations, cleanup and reporting.
+- [Salesforce Consultant for B2B Teams in Canada and the US](https://afaao.com/salesforce-consulting/): Salesforce consultants for B2B teams across Canada and the US, based in Toronto. Org cleanup, Flow automation, lead routing, HubSpot sync and admin help.
+- [HubSpot Consultant for B2B Teams in Canada and the US](https://afaao.com/hubspot-consulting/): HubSpot consultants for B2B teams across Canada and the US, based in Toronto. Lifecycle stages, workflows, lead routing, integrations, cleanup and reporting.
 - [Gainsight Consultant and Admin Support for CS Teams](https://afaao.com/gainsight-consulting/): Gainsight consultant and part time admin for growing CS teams. Health scores, CTAs, playbooks, CRM sync and admin support, remote from Toronto.
-- [CRM Consultant for B2B Teams: Setup and Migration](https://afaao.com/crm-consulting/): CRM consultant for growing B2B teams. CRM implementation, cleanup, audits and migrations across HubSpot, Salesforce, Pipedrive, Zoho and Dynamics, from Toronto.
-- [RevOps Agency and Managed RevOps Services, Toronto](https://afaao.com/revops-consulting/): Toronto RevOps agency for B2B teams in Canada and the US. Managed RevOps, or RevOps as a service: funnel rules, lead routing, data, integrations and reporting.
+- [CRM Consultant for B2B Teams: Setup and Migration](https://afaao.com/crm-consulting/): CRM consultant for growing B2B teams. CRM implementation, cleanup, audits and migrations across HubSpot, Salesforce, Pipedrive, Zoho and Dynamics, for teams in Canada and the US.
+- [RevOps Agency and Managed RevOps Services](https://afaao.com/revops-consulting/): RevOps agency for B2B teams in Canada and the US. Managed RevOps, or RevOps as a service: funnel rules, lead routing, data, integrations and reporting.
 
 ## Insights
 - [Why your HubSpot leads go unassigned, and how to fix lead routing](https://afaao.com/insights/hubspot-leads-unassigned/): HubSpot lead routing broken? Why new leads go unassigned or land in the wrong workflow branch, and how to fix triggers, rotation rules and fallbacks.
