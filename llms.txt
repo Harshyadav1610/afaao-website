@@ -36,6 +36,7 @@ Contact: hello@afaao.com, or book a free 30 minute audit call at https://calendl
 - [Gainsight alternatives for small CS teams: stay, switch or use your CRM](https://afaao.com/insights/gainsight-alternatives/): Thinking about leaving Gainsight? How a small CS team can decide between staying, a lighter CS platform, or HubSpot and Salesforce, plus how to switch safely.
 - [How to automate the sales to customer success handoff in HubSpot](https://afaao.com/insights/hubspot-sales-to-customer-success-handoff/): How to automate the Sales to Customer Success handoff in HubSpot: a Success owner property, an onboarding pipeline, a closed won workflow and team views.
 - [How to show event influence on deals in HubSpot](https://afaao.com/insights/hubspot-event-influence-on-deals/): How to show which deals your events influenced in HubSpot: marketing event attendance, association labels, a deal workflow, custom reports and attribution.
+- [How to see who changed a HubSpot workflow, and stop silent edits](https://afaao.com/insights/hubspot-workflow-changes/): See who changed a HubSpot workflow with revision history and the audit log, undo a bad edit, and stop silent changes with permissions and a change log.
 
 ## Company
 - [Home](https://afaao.com/): What we fix, how we work, free stack health check and cost calculator
