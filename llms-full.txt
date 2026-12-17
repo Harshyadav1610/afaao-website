@@ -193,7 +193,7 @@ Many teams hand Gainsight to a CS Ops person, a Salesforce admin, or the most te
 - Best for small teams with a simple setup and someone who genuinely enjoys the platform.
 - Watch out for: no protected time, no backup, and knowledge that lives in one person's head.
 ### Option 3: an outside partner
-A consultant or small firm can cover both buckets without a full salary. You get a set number of hours each month for running the platform, plus help with bigger projects when you need them. A good partner also documents what they build, so you are not locked in.
+A consultant or small firm, like our team at Afaao, can cover both buckets without a full salary. You get a set number of hours each month for running the platform, plus help with bigger projects when you need them. A good partner also documents what they build, so you are not locked in.
 - Best for growing CS teams of roughly 2 to 30 CSMs that need Gainsight to work properly but do not have enough work for a full time hire.
 - Watch out for: response times and availability. Agree on how quickly requests get picked up and who your contact is.
 ### A simple way to decide
@@ -344,7 +344,7 @@ If outsourcing is where you land, this is what our revenue operations consulting
 4. Who will own decisions internally? Outside help still needs one person who can say yes or no.
 5. What happens if this person is away for a month? If the answer is everything stops, you need documentation or a team, not a single point of failure.
 ### A common path for small teams
-Many teams start with outside help to clean up the foundation and set standards, keep a small monthly block of hours for upkeep, and hire in house once the workload is steady enough to fill a role. By then the systems are documented, so the new hire starts with a clean setup instead of inheriting a mess.
+Many teams start with outside help to clean up the foundation and set standards, keep a small monthly block of hours for upkeep, and hire in house once the workload is steady enough to fill a role. By then the systems are documented, so the new hire starts with a clean setup instead of inheriting a mess. It is also how we structure our engagements at Afaao.
 ### Whichever you choose
 - Write down how your funnel works on one page before anyone builds anything.
 - Insist on documentation for every workflow, field and integration.
@@ -662,7 +662,7 @@ RevOps shows up in job titles, LinkedIn posts and vendor pitches, often meaning 
 
 ### RevOps in one paragraph
 Revenue operations brings marketing operations, sales operations and customer success operations under one roof. It owns the tools and processes that move a customer from first touch to renewal: the CRM, marketing automation, lead routing, enrichment, integrations and the reports leadership uses to run the business. The goal is one funnel with one set of numbers, whether you build the team in house or work with an outsourced RevOps consultant.
-Looking for a team to run this for you rather than a definition? That is what a RevOps agency does, and it is how our managed RevOps services work: one outside team owning your systems, data, routing and reporting for a monthly fee or a fixed project.
+Looking for a team to run this for you rather than a definition? That is what a RevOps agency does, and it is how our managed RevOps services work: one outside team owning your systems, data, routing and reporting for a monthly fee or a fixed project. You can read more about the Afaao team.
 ### What a RevOps team actually does
 - Systems: owns the CRM and the tools around it, such as HubSpot, Salesforce, Gainsight, enrichment and routing tools.
 - Process: defines lifecycle stages, MQL and SQL rules, handoffs and deal stages that every team follows.
