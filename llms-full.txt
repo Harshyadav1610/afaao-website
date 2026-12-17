@@ -5,7 +5,7 @@
 ## Services
 - [Salesforce Consultant for B2B Teams in Canada and the US](https://afaao.com/salesforce-consulting/): Salesforce consultants for B2B teams across Canada and the US, based in Toronto. Org cleanup, Flow automation, lead routing, HubSpot sync and admin help.
 - [HubSpot Consultant for B2B Teams in Canada and the US](https://afaao.com/hubspot-consulting/): HubSpot consultants for B2B teams across Canada and the US, based in Toronto. Lifecycle stages, workflows, lead routing, integrations, cleanup and reporting.
-- [Gainsight Consultant and Admin Support for CS Teams](https://afaao.com/gainsight-consulting/): Gainsight consultant and part time admin for growing CS teams. Health scores, CTAs, playbooks, CRM sync and admin support, remote from Toronto.
+- [Gainsight Consultant and Admin Support for CS Teams](https://afaao.com/gainsight-consulting/): Gainsight consultant and flexible admin support for growing CS teams. Health scores, CTAs, playbooks, CRM sync and admin support, remote from Toronto.
 - [CRM Consultant for B2B Teams: Setup and Migration](https://afaao.com/crm-consulting/): CRM consultant for growing B2B teams. CRM implementation, cleanup, audits and migrations across HubSpot, Salesforce, Pipedrive, Zoho and Dynamics, for teams in Canada and the US.
 - [RevOps Agency and Managed RevOps Services](https://afaao.com/revops-consulting/): RevOps agency for B2B teams in Canada and the US. Managed RevOps, or RevOps as a service: funnel rules, lead routing, data, integrations and reporting.
 
@@ -177,7 +177,7 @@ A: A scorecard is a set of measures, such as product usage, support tickets, sur
 URL: https://afaao.com/insights/gainsight-admin-options/
 Published: 2026-10-21
 
-Short answer: Not always. Large CS teams with constant change requests benefit from a full time Gainsight admin. Smaller teams, roughly 2 to 30 CSMs, are often better served by shared ownership with protected time or a part time partner. Count the hours your requests need each month before deciding.
+Short answer: Not always. Large CS teams with constant change requests benefit from a full time Gainsight admin. Smaller teams, roughly 2 to 30 CSMs, are often better served by shared ownership with protected time or an outside partner on a monthly plan. Count the hours your requests need each month before deciding.
 
 You bought Gainsight to help your CS team see risk early and run a consistent playbook. Six months later the health score is out of date, CTAs pile up unanswered, and the person who set it up has moved on. The question most teams end up asking is whether they need a full time Gainsight admin. The honest answer is that it depends on how much change your setup needs every month.
 
@@ -192,7 +192,7 @@ This makes sense when you have a large CS team, several Gainsight modules in use
 Many teams hand Gainsight to a CS Ops person, a Salesforce admin, or the most technical CSM. This works for keeping things running if that person has real time set aside and some training. It usually breaks down when the job is a side task. Building gets pushed back, small issues add up, and the CS team slowly stops trusting what they see.
 - Best for small teams with a simple setup and someone who genuinely enjoys the platform.
 - Watch out for: no protected time, no backup, and knowledge that lives in one person's head.
-### Option 3: a part time partner
+### Option 3: an outside partner
 A consultant or small firm can cover both buckets without a full salary. You get a set number of hours each month for running the platform, plus help with bigger projects when you need them. A good partner also documents what they build, so you are not locked in.
 - Best for growing CS teams of roughly 2 to 30 CSMs that need Gainsight to work properly but do not have enough work for a full time hire.
 - Watch out for: response times and availability. Agree on how quickly requests get picked up and who your contact is.
@@ -200,7 +200,7 @@ A consultant or small firm can cover both buckets without a full salary. You get
 1. List every Gainsight request from the last three months, including the ones nobody got to.
 2. Estimate the hours each one would take. Be honest about the backlog.
 3. If that adds up to more than about three weeks of work a month, a full time admin is worth considering.
-4. If it is a few days a month with occasional projects, shared ownership with good documentation or a part time partner is usually a better fit.
+4. If it is a few days a month with occasional projects, shared ownership with good documentation or an outside partner is usually a better fit.
 5. Whatever you choose, write down how the platform is set up: data sources, rules, scorecards and who owns what.
 ### Signs your setup needs attention now
 - CSMs keep their own spreadsheets because they do not trust the health score.
@@ -1060,6 +1060,7 @@ Most silent edits happen because too many people can change live automation. Hub
 - Delete has its own setting, so keep it to admins.
 - Enroll lets someone enroll records by hand, for example from a record page, and it can be given without Edit.
 Then look at your Super Admins, since they can change everything. HubSpot suggests letting an existing Super Admin handle the tasks that need those rights and keeping the role to a few people. If an agency or consultant works in your portal, give their users the same rights as your own ops team and remove them when the work ends.
+The same goes for AI tools. The HubSpot connector for Claude and ChatGPT can only reach what its HubSpot user can reach, so connect it with a user whose rights match the job rather than a Super Admin.
 On Enterprise you can also limit who can edit each workflow. In the Workflows tool, hover over a workflow, click Actions, then Manage access, and choose Select users and teams who can edit. Workflows assigned to a team can only be viewed and edited by users on that team, while Super Admins can still view them.
 ### A change process small teams can keep up
 Permissions prevent most accidents, and a light process makes the rest easy to spot. You can run it without buying another tool.
