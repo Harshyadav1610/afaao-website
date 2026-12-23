@@ -1091,3 +1091,63 @@ A: Yes, you can revert from the workflow's revision history by hovering over a r
 Q: How do you stop people editing workflows in HubSpot?
 A: Give most users View rights only and keep Edit, Publish and Delete for the people who own your automation. On Enterprise, use Manage access to limit each workflow to certain users or teams, and keep the number of Super Admins small.
 
+## How to track CAC and LTV in HubSpot or Salesforce
+URL: https://afaao.com/insights/cac-and-ltv-in-your-crm/
+Published: 2026-12-23
+
+Short answer: Track LTV on the company record by rolling up revenue from closed won deals, and track CAC by putting each month of sales and marketing spend next to the number of customers won that month. HubSpot and Salesforce can both hold the revenue side. Most of the cost side lives outside the CRM, so it has to be brought in on a simple monthly record.
+
+Every board deck asks for the same two numbers: what it costs to win a customer, and what that customer is worth over time. Most teams pull both from a spreadsheet the week before the meeting, so the numbers change every quarter depending on who built them. The question comes up often on the HubSpot Community from teams that want both numbers inside their CRM. Here is a setup that works in HubSpot or Salesforce, what it can and cannot do, and where a BI tool still helps.
+
+### What do CAC and LTV measure?
+Customer acquisition cost (CAC) is your sales and marketing spend for a period divided by the number of new customers you won in that period. If you spent 60,000 dollars in March and won 12 customers, your March CAC is 5,000 dollars. These are example numbers, not a benchmark.
+Lifetime value (LTV) is what an average customer pays you before they leave. The simple version is average monthly revenue per customer multiplied by the number of months a customer usually stays. Finance teams often multiply that by gross margin as well, so agree on one definition and write it down before you build anything.
+The ratio of the two tells you whether growth pays for itself. The revenue side fits the CRM well, because deals and customers already live there. The cost side is harder.
+### How do you track LTV in HubSpot?
+LTV is the easier half. Start with what HubSpot already gives you, then add a few properties.
+1. Use line items with a billing frequency on your recurring deals. HubSpot then fills the default Monthly recurring revenue, Annual recurring revenue, Annual contract value and Total contract value properties on the deal. These are calculated from the line items, so they cannot be typed over by hand.
+2. Create a number property on deals called Expected term in months, and fill it when the deal closes. A required field on your closed won stage keeps it from being skipped.
+3. Create a calculation property on deals that multiplies Monthly recurring revenue by Expected term in months. Call it Expected lifetime value.
+4. On companies, create a rollup property that sums Expected lifetime value from associated deals. Rollup properties can sum, count, average or find the earliest and latest values on associated records, and you can limit them to certain association labels.
+5. Keep the default Total revenue and Became a customer date properties on the company visible, and add a custom Churn date so you can compare expected lifetime with actual lifetime later.
+Calculation and rollup properties come with Professional and Enterprise plans, and the number you can create depends on your plan, so check which one you are on before you design around them.
+If you track churn and upgrades over time, HubSpot also has separate recurring revenue properties for its revenue analytics reports, including an inactive date and an inactive reason such as Churned, Upgrade or Downgrade. Those are filled in by hand or by a workflow, not from line items.
+### How do you track LTV in Salesforce?
+Salesforce works the same way with different names. On the Account, create a roll up summary field that sums the Amount of related opportunities, filtered to won opportunities only. Add a second roll up that takes the earliest Close Date of won opportunities, which gives you a customer since date. A formula field can then work out months as a customer and average monthly revenue from those two values.
+Roll up summary fields work on master detail relationships, and the Account to Opportunity relationship supports them out of the box. For objects joined by a lookup, you need a flow or an app to do the same job.
+### How do you track CAC when the costs live outside the CRM?
+This is where most setups stall. Spend from connected ad accounts shows up in the HubSpot ads tool, and Salesforce campaigns have Budgeted Cost and Actual Cost fields. But salaries, software, events and agency fees rarely make it into either system.
+The fix that works for most teams is one record per month that holds the costs no tool knows about:
+- Month
+- Channel, if you want CAC by source
+- Ad spend
+- Agency and contractor fees
+- Tools and software
+- A share of sales and marketing salaries
+- Total spend, as a calculation of the fields above
+In HubSpot Enterprise this can be a custom object. On Professional, a shared sheet kept next to your reports works fine, as long as one person owns it and updates it on the same day each month. In Salesforce, a small custom object with the same fields does the job.
+For the other half of the sum, build a report of companies or accounts that became customers each month, split by original source. Divide each month of total spend by that count and you have CAC by month, and by channel if your source data is reliable. If it is not, fix that first with clear lifecycle stages and MQL and SQL definitions, or the numbers will look precise and still be wrong.
+### Which data problems break these numbers?
+- Deals with no company attached. They add revenue to nobody, and a deal linked to two companies can count twice. Our guide to lead to account matching covers the cleanup.
+- Customer dates that were never set, so new customers do not show up in the month they were won.
+- Expected term left blank on closed deals, which quietly pulls LTV down.
+- Spend that is entered late or in the wrong month, which makes CAC swing for no real reason.
+A short monthly check of these four keeps the dashboard trustworthy.
+### When do you still need a BI tool?
+The CRM handles the core numbers well. Cohorts, payback period by month and blending finance data with CRM data are where a BI tool still earns its place. If your board wants CAC payback by cohort, or LTV that accounts for expansion and churn month by month, export the CRM data to a warehouse or a BI tool and do that work there. Keep the CRM as the place where the inputs are captured cleanly.
+If you track customer health scores as well, LTV and health work well side by side: health tells you which accounts are at risk, and LTV tells you what is at stake.
+If you would like help setting this up, our RevOps consultants can build the properties, the monthly spend record and the reports as a fixed price project, in HubSpot or Salesforce.
+
+### Questions
+Q: Can HubSpot calculate CAC automatically?
+A: Not on its own, because most of the cost data lives outside HubSpot. You can bring ad spend in from connected ad accounts and add the rest on a monthly spend record, then divide total spend by the customers won that month.
+
+Q: Where should LTV live in HubSpot?
+A: On the company record, as a rollup of an expected lifetime value calculated on each closed won deal. That keeps the number tied to the customer rather than to a single deal.
+
+Q: Do you need Enterprise to track CAC and LTV in HubSpot?
+A: No. Calculation and rollup properties are available on Professional. Enterprise adds custom objects, which make the monthly spend record easier to keep inside HubSpot, but a shared sheet works on Professional.
+
+Q: When is a BI tool better than the CRM for these numbers?
+A: When you need cohorts, payback period by month, or a blend of finance and CRM data. The CRM is best for capturing the inputs cleanly.
+
